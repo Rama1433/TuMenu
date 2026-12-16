@@ -2257,7 +2257,7 @@ function localSettings(values){
 cfg=localSettings(cfg);
 const genId=()=>globalThis.crypto?.randomUUID?.()||('id-'+Date.now()+'-'+Math.random().toString(36).slice(2));
 let clientId=storage.get(STORE+'-client',null);if(!clientId){clientId=genId();storage.put(STORE+'-client',clientId)}
-let seenFarewells=storage.get(STORE+'-seen',{});
+
 
 let service='resto',category='Todos',search='',view='customer',adminTab='tables',current=null,chosen={},quantity=1,lastOrder=null;
 let dashboardSample=false;
@@ -2279,11 +2279,7 @@ const liveSession=t=>{let e=currentSession(t);if(!e||e.closedAt){if(e&&e.closedA
 const sessionOrders=sid=>orders.filter(o=>o.sessionId===sid);
 const sessionTotal=sid=>sessionOrders(sid).reduce((n,o)=>n+o.amount,0);
 const allCustomerOrders=()=>orders.filter(o=>o.clientId===clientId&&o.table===mesa).sort((a,b)=>b.created.localeCompare(a.created));
-// A paid-and-acknowledged visit is history, not the customer's current visit.
-const customerOrders=()=>allCustomerOrders().filter(o=>{
- const visit=findSession(o.sessionId);
- return !visit?.closedAt||!seenFarewells[visit.id];
-});
+const customerOrders=()=>allCustomerOrders().filter(o=>!findSession(o.sessionId)?.closedAt);
 const currentCustomerSession=()=>{let arr=customerOrders();return arr.length?(findSession(arr[0].sessionId)||null):null};
 const orderSteps=['recibido','preparando','en_camino'];
 const stepTitles=['Recibido','En preparación','En camino'];
@@ -2404,7 +2400,7 @@ function menuScroll(dessert=false){
 }
 function orderSuccess(o){showDialog('Pedido enviado',`<div class="success"><div class="symbol"><svg><use href="#i-check"/></svg></div><h4>¡Pedido confirmado!</h4><p>Mesa ${esc(o.table)} · Podés seguir tu pedido desde acá.</p><div class="order-number">#${esc(o.number)}</div><div id="sent-progress" data-order="${esc(o.id)}">${orderProgress(o)}</div><p><b>Total: ${money(o.amount)}</b></p><button class="primary full" id="view-order-tracker">Seguir mi pedido</button><button class="secondary" id="add-more-order" style="width:100%;margin-top:8px">Pedir algo más</button><button class="secondary" id="see-desserts" style="width:100%;margin-top:8px">Ver postres</button></div>`,true)}
 
-function switchView(next){view=next;closeDialog();$('customer-view').hidden=next!=='customer';$('admin-view').hidden=next!=='admin';$('admin-toggle').innerHTML=next==='admin'?'<svg><use href="#i-back"/></svg><span>Volver al menú</span>':'<svg><use href="#i-grid"/></svg><span>Vista negocio</span>';drawProducts();drawCart();if(next==='admin'){drawAdmin();$('order-float').hidden=true}else{drawCustomerTracker();setTimeout(checkFarewell,350)}window.scrollTo({top:0,behavior:'smooth'})}
+function switchView(next){view=next;closeDialog();$('customer-view').hidden=next!=='customer';$('admin-view').hidden=next!=='admin';$('admin-toggle').innerHTML=next==='admin'?'<svg><use href="#i-back"/></svg><span>Volver al menú</span>':'<svg><use href="#i-grid"/></svg><span>Vista negocio</span>';drawProducts();drawCart();if(next==='admin'){drawAdmin();$('order-float').hidden=true}else{drawCustomerTracker();}window.scrollTo({top:0,behavior:'smooth'})}
 function renderReceipt(e,full=true){let list=sessionOrders(e.id);let items=list.flatMap(o=>o.items.map(i=>({...i,orderNumber:o.number})));return `<div class="table-receipt">${items.map(i=>`<div class="receipt-line"><span>${i.qty} × ${esc(i.name)}${i.choices?.length?`<small style="display:block">${esc(i.choices.join(' · '))}</small>`:''}</span><span>${money(i.qty*i.price)}</span></div>`).join('')}<div class="receipt-line"><span>Total de la mesa</span><span>${money(sessionTotal(e.id))}</span></div></div>`}
 function activeSessions(){return Object.values(sessions).filter(e=>!e.closedAt).sort((a,b)=>Number(a.table)-Number(b.table))}
 function dashboardData(){
@@ -2486,7 +2482,7 @@ function drawAdmin(){let active=activeSessions(),openOrders=orders.filter(o=>!or
  else if(adminTab==='tables'){$('admin-content').innerHTML=tableCardsHTML()}
  else if(adminTab==='orders'){$('admin-content').innerHTML=`<div class="admin-card"><h3>Pedidos automáticos</h3><p class="field-note">Cambiar el estado actualiza el seguimiento del cliente en la misma sesión del navegador. En producción se conectará a una base de datos compartida.</p>${orders.length?orders.map(o=>`<div class="admin-row"><div><b>#${esc(o.number)} · Mesa ${esc(o.table)}</b> <span class="pill ${!inKitchen(o)?'ok':''}">${esc(orderStatusText(o))}</span><p>${new Date(o.created).toLocaleString('es-AR',{dateStyle:'short',timeStyle:'short'})} · ${esc(o.name||'Sin nombre')}</p><p>${o.items.map(i=>esc(i.qty+' × '+i.name+(i.choices.length?' ('+i.choices.join(', ')+')':''))).join('<br>')}</p>${o.note?`<p><b>Nota:</b> ${esc(o.note)}</p>`:''}<button type="button" class="secondary ticket-action" data-print-order="${esc(o.id)}">Imprimir comanda</button><p><b>${money(o.amount)}</b> · ${ordersAreClosed(o)?'Mesa cerrada':'Cuenta abierta'}</p></div><div class="ad-buttons"><select aria-label="Estado del pedido" data-status="${o.id}" class="price-input admin-status" ${ordersAreClosed(o)?'disabled':''}>${orderSteps.map((st,k)=>`<option value="${st}" ${k===orderStep(o)?'selected':''}>${stepTitles[k]}</option>`).join('')}</select></div></div>`).join(''):'<div class="no-results">Todavía no hay pedidos. Volvé a la carta y simulá uno.</div>'}</div>`}
  else if(adminTab==='products'){$('admin-content').innerHTML=`<div class="admin-card"><h3>Productos, fotos y disponibilidad</h3><button class="primary" id="pdf-open">Importar carta PDF</button><p class="field-note">Si un producto no tiene foto, se muestra la ilustración propia de Tu Menú. Podés cargar una fotografía real del negocio o quitarla cuando quieras. Los cambios de esta demo se guardan solo en este navegador.</p><div class="field"><input id="admin-search" placeholder="Buscar un producto" type="search" aria-label="Buscar en panel de productos"></div><div id="admin-products"></div></div>`;drawAdminProducts()}
- else {$('admin-content').innerHTML=brandSettingsHTML()+`<div class="admin-card"><h3>Redes sociales y despedida</h3><div class="admin-form"><label>Instagram (URL)<input id="cfg-instagram" type="url" placeholder="https://instagram.com/..." value="${esc(cfg.instagram)}"></label><label>Facebook (URL)<input id="cfg-facebook" type="url" placeholder="https://facebook.com/..." value="${esc(cfg.facebook)}"></label><label>TikTok (URL)<input id="cfg-tiktok" type="url" placeholder="https://tiktok.com/@..." value="${esc(cfg.tiktok)}"></label><label>Google Reseñas<input id="cfg-google" type="url" placeholder="https://g.page/r/.../review" value="${esc(cfg.googleReview)}"></label><label>Mensaje de despedida<input id="cfg-farewell" maxlength="190" value="${esc(cfg.farewell)}"></label></div><p class="field-note">Los enlaces que no configures no aparecen en la despedida. Los cambios se guardan en este navegador.</p><div class="identity-save-actions"><button class="primary" id="cfg-save">Guardar cambios</button></div></div><div class="admin-card"><h3>Códigos QR por mesa</h3><p class="monti-subtitle">Cada QR abre la carta de la mesa correspondiente. El carrito se activa únicamente cuando el mostrador habilita esa mesa.</p><div class="monti-qrhelp"><b>QR físico:</b> requiere una URL pública accesible desde el celular. Para pedidos en tiempo real entre celulares y mostrador hará falta conectar un backend seguro; esta demo solo sincroniza pestañas del mismo navegador.</div><div class="monti-qrform"><label>URL pública del menú<input id="qr-base" type="url" placeholder="https://tu-local.com/" value="${location.protocol==='https:'&&!/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)?esc(location.origin+location.pathname):''}" autocomplete="url"></label><label>Mesa inicial<input id="qr-start" type="number" min="1" max="999" value="1"></label><label>Cantidad de mesas<input id="qr-amount" type="number" min="1" max="36" value="6"></label></div><div class="monti-qr-actions"><button class="primary" id="qr-generate">Generar códigos QR</button><button class="secondary" id="qr-print" disabled>Imprimir QR</button></div><div id="qr-message" aria-live="polite"></div><div id="qr-results" class="monti-qrgrid"></div></div><div class="admin-card"><h3>Pruebas de esta demo</h3><p class="field-note">Podés iniciar otra prueba sin abrir incógnito. Esto limpia pedidos, habilitaciones de mesas y carrito de este navegador; mantiene los ajustes del negocio.</p><button class="secondary" id="reset-demo-ask">Reiniciar pedidos y mesas de prueba</button></div>`;renderBrandPreview()}
+ else {$('admin-content').innerHTML=brandSettingsHTML()+`<div class="admin-card"><h3>Redes sociales y reseñas</h3><div class="admin-form"><label>Instagram (URL)<input id="cfg-instagram" type="url" placeholder="https://instagram.com/..." value="${esc(cfg.instagram)}"></label><label>Facebook (URL)<input id="cfg-facebook" type="url" placeholder="https://facebook.com/..." value="${esc(cfg.facebook)}"></label><label>TikTok (URL)<input id="cfg-tiktok" type="url" placeholder="https://tiktok.com/@..." value="${esc(cfg.tiktok)}"></label><label>Google Reseñas<input id="cfg-google" type="url" placeholder="https://g.page/r/.../review" value="${esc(cfg.googleReview)}"></label><label>Mensaje al solicitar la cuenta<input id="cfg-farewell" maxlength="190" value="${esc(cfg.farewell)}"></label></div><p class="field-note">El agradecimiento aparece cuando el cliente pide la cuenta. Solo se muestran los enlaces configurados. Los cambios se guardan en este navegador.</p><div class="identity-save-actions"><button class="primary" id="cfg-save">Guardar cambios</button></div></div><div class="admin-card"><h3>Códigos QR por mesa</h3><p class="monti-subtitle">Cada QR abre la carta de la mesa correspondiente. El carrito se activa únicamente cuando el mostrador habilita esa mesa.</p><div class="monti-qrhelp"><b>QR físico:</b> requiere una URL pública accesible desde el celular. Para pedidos en tiempo real entre celulares y mostrador hará falta conectar un backend seguro; esta demo solo sincroniza pestañas del mismo navegador.</div><div class="monti-qrform"><label>URL pública del menú<input id="qr-base" type="url" placeholder="https://tu-local.com/" value="${location.protocol==='https:'&&!/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)?esc(location.origin+location.pathname):''}" autocomplete="url"></label><label>Mesa inicial<input id="qr-start" type="number" min="1" max="999" value="1"></label><label>Cantidad de mesas<input id="qr-amount" type="number" min="1" max="36" value="6"></label></div><div class="monti-qr-actions"><button class="primary" id="qr-generate">Generar códigos QR</button><button class="secondary" id="qr-print" disabled>Imprimir QR</button></div><div id="qr-message" aria-live="polite"></div><div id="qr-results" class="monti-qrgrid"></div></div><div class="admin-card"><h3>Pruebas de esta demo</h3><p class="field-note">Podés iniciar otra prueba sin abrir incógnito. Esto limpia pedidos, habilitaciones de mesas y carrito de este navegador; mantiene los ajustes del negocio.</p><button class="secondary" id="reset-demo-ask">Reiniciar pedidos y mesas de prueba</button></div>`;renderBrandPreview()}
 }
 function ordersAreClosed(o){return !!(findSession(o.sessionId)?.closedAt)}
 function drawCustomerTracker(){
@@ -2521,7 +2517,18 @@ function updateOrderFloat(){
 }
 window.addEventListener('scroll',updateOrderFloat,{passive:true});
 window.addEventListener('resize',updateOrderFloat,{passive:true});
-function requestBill(t,source){let e=currentSession(t);if(!e||e.closedAt){toast('Esta mesa no tiene una cuenta abierta');return}if(!e.billRequestedAt){e.billRequestedAt=new Date().toISOString();e.billRequestedBy=source;persist()}drawCustomerTracker();if(view==='admin')drawAdmin();toast('Solicitud de cuenta enviada al mostrador');}
+function requestBill(t,source){
+ const e=currentSession(t);
+ if(!e||e.closedAt){toast('Esta mesa no tiene una cuenta abierta');return}
+ if(e.billRequestedAt)return;
+ e.billRequestedAt=new Date().toISOString();
+ e.billRequestedBy=source;
+ persist();
+ drawCustomerTracker();
+ if(view==='admin')drawAdmin();
+ if(source==='cliente'&&view==='customer')showFarewell(e);
+ else toast('Solicitud de cuenta enviada al mostrador');
+}
 function reopenBill(table){let e=currentSession(table);if(!e||e.closedAt||!e.billRequestedAt)return;
  e.billRequestedAt=null;e.billRequestedBy=null;persist();drawAdmin();drawCustomerTracker();closeDialog();toast('Cuenta reabierta: se pueden agregar consumos');}
 function showBillDetails(){let own=customerOrders();if(!own.length)return;let sid=own[0].sessionId,related=own.filter(o=>o.sessionId===sid),session=Object.values(sessions).find(e=>e.id===sid);showDialog('Tus pedidos',`<p class="field-note">Este detalle incluye los pedidos hechos desde tu dispositivo. El personal puede reunir todos los consumos de la mesa en la cuenta final.</p><div class="table-receipt">${related.map(o=>`<div class="receipt-line"><span><b>Pedido #${esc(o.number)}</b><small style="display:block">${esc(orderStatusText(o))}</small></span><strong>${money(o.amount)}</strong></div>`).join('')}<div class="receipt-line"><span>Consumos desde este dispositivo</span><b>${money(related.reduce((n,o)=>n+o.amount,0))}</b></div></div>${session?.billRequestedAt?'<p class="field-note">La cuenta fue solicitada al mostrador.</p>':''}<button class="secondary" style="width:100%" id="keep-shopping">Cerrar</button>`)}
@@ -2531,7 +2538,7 @@ function closeTable(table){let e=currentSession(table);if(!e||e.closedAt)return;
 function resetTestOrders(){
  cart=[];orders=[];sessions={};sessionHistory={};tableAccess={};lastOrder=null;
  clientId=genId();storage.put(STORE+'-client',clientId);
- seenFarewells={};storage.put(STORE+'-seen',{});
+
  persist();closeDialog();drawCart();drawCustomerTracker();drawProducts();if(view==='admin')drawAdmin();
  toast('Pedidos y mesas de prueba reiniciados');
 }
@@ -2541,10 +2548,8 @@ function showFarewell(e){
  const items=links.filter(([k])=>!!safeUrl(cfg[k])).map(([k,label,icon])=>`<a href="${esc(safeUrl(cfg[k]))}" target="_blank" rel="noopener noreferrer"><svg><use href="#${icon}"/></svg>${label}</a>`).join('');
  const google=safeUrl(cfg.googleReview);
  const stars=`<div class="farewell-stars" aria-label="Cinco estrellas decorativas; podés dejar la valoración que quieras en Google">${Array.from({length:5},(_,i)=>`<svg style="--star-index:${i}" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>`).join('')}</div>`;
- showDialog('Cuenta finalizada',`<div class="farewell"><div class="farewell-mark"><svg><use href="#i-check"/></svg></div><h4>¡Gracias por visitarnos!</h4><p>${esc(cfg.farewell)}</p><span class="pill ok">Cuenta cerrada · Mesa ${esc(e.table)}</span><div style="width:100%;border-top:1px solid var(--line);margin:10px 0"></div><b>¿Nos dejás tu opinión?</b>${stars}<p>Tu reseña nos ayuda a mejorar. Podés compartir tu experiencia y elegir libremente tu puntuación.</p>${google?`<a class="farewell-review" href="${esc(google)}" target="_blank" rel="noopener noreferrer">Dejar una reseña en Google <svg><use href="#i-share"/></svg></a>`:''}${items?`<span class="farewell-social-title">Seguinos en nuestras redes</span><div class="farewell-links">${items}</div>`:''}<button class="primary full" id="farewell-dismiss">Finalizar</button></div>`,true)
+ showDialog('Cuenta solicitada',`<div class="farewell"><div class="farewell-mark"><svg><use href="#i-check"/></svg></div><h4>¡Gracias por visitarnos!</h4><p>${esc(cfg.farewell)}</p><span class="pill ok">Avisamos al mostrador · Mesa ${esc(e.table)}</span><div style="width:100%;border-top:1px solid var(--line);margin:10px 0"></div><b>Por favor, dejanos tu reseña.</b>${stars}<p>Tu opinión nos ayuda a mejorar.</p>${google?`<a class="farewell-review" href="${esc(google)}" target="_blank" rel="noopener noreferrer">Dejar una reseña en Google <svg><use href="#i-share"/></svg></a>`:''}${items?`<span class="farewell-social-title">Seguinos en nuestras redes</span><div class="farewell-links">${items}</div>`:''}<button class="primary full" id="farewell-dismiss">Volver al menú</button></div>`,true)
 }
-function checkFarewell(){if(view!=='customer'||!$('overlay').hidden)return;let own=customerOrders();if(!own.length)return;let sid=own[0].sessionId,e=findSession(sid);if(!e||!e.closedAt||seenFarewells[e.id])return;showFarewell(e)}
-
 function drawAdminProducts(){let q=($('admin-search')?.value||'').toLocaleLowerCase('es');let arr=data.filter(p=>(p.name+' '+p.cat).toLocaleLowerCase('es').includes(q));$('admin-products').innerHTML=arr.map(p=>`<div class="admin-row"><div><b>${esc(p.name)}</b><p>${SEC_LABEL[p.sec]} · ${esc(p.cat)}</p></div><div class="ad-buttons"><label style="font-size:10px;font-weight:800">Precio<input class="price-input" data-price="${p.id}" type="number" min="0" step="1" value="${getPrice(p)}" aria-label="Precio de ${esc(p.name)}"></label><label style="font-size:10px;font-weight:800">Unidades<input class="price-input" data-units="${p.id}" type="number" min="0" step="1" placeholder="Sin límite" value="${stock[p.id]??''}" aria-label="Stock de ${esc(p.name)}"></label><label style="display:flex;align-items:center;gap:7px;font-size:11px"><input class="switch" type="checkbox" data-stock="${p.id}" ${sold[p.id]?'':'checked'}><span>${sold[p.id]?'Agotado':'Disponible'}</span></label><div class="admin-photo-actions"><label class="admin-photo-upload">Cargar foto<input type="file" accept="image/jpeg,image/png,image/webp" data-photo-upload="${p.id}" hidden></label>${productPhotos[p.id]?`<button type="button" class="admin-photo-clear" data-photo-clear="${p.id}">Quitar foto</button><span class="photo-present">Foto propia</span>`:`<span class="photo-present">Ilustración Tu Menú</span>`}</div></div></div>`).join('')}
 
 function adminAction(t){
@@ -2704,8 +2709,14 @@ if(t.id==='view-order-tracker'||t.id==='float-view'){closeDialog();$('customer-t
 if(t.id==='add-more-order'||t.id==='float-add'){menuScroll(false);return}
 if(t.id==='see-desserts'){menuScroll(true);return}
 if(t.id==='view-my-orders'){showBillDetails();return}
-if(t.id==='customer-bill'){let e=currentCustomerSession();if(e&&e.table===mesa){showDialog('Solicitar cuenta',`<p>Vamos a avisar al mostrador para que prepare la cuenta de la Mesa ${esc(mesa)}. <b>Si alguno de tus pedidos sigue en preparación, va a continuar avanzando normalmente.</b></p><p>Una vez solicitada la cuenta, no se podrán agregar más consumos hasta que el personal la reabra. El pago es presencial.</p><button class="primary full" id="confirm-customer-bill">Confirmar solicitud</button><button class="secondary" id="keep-shopping" style="width:100%;margin-top:9px">Seguir consumiendo</button>`)}return}
-if(t.id==='confirm-customer-bill'){requestBill(mesa,'cliente');closeDialog();return}
+if(t.id==='customer-bill'){let e=currentCustomerSession();if(e&&e.table===mesa){showDialog('Solicitar cuenta',`<p>Vamos a avisar al mostrador para que prepare la cuenta de la Mesa ${esc(mesa)}. <b>Si alguno de tus pedidos sigue en preparación, va a continuar avanzando normalmente.</b></p><p>Una vez solicitada la cuenta, no se podrán agregar más consumos hasta que el personal la reabra. El pago es presencial.</p><button class="primary full" id="confirm-customer-bill" data-visit="${esc(e.id)}">Confirmar solicitud</button><button class="secondary" id="keep-shopping" style="width:100%;margin-top:9px">Seguir consumiendo</button>`)}return}
+if(t.id==='confirm-customer-bill'){
+ const visit=currentSession(mesa);
+ if(!visit||visit.closedAt||visit.id!==t.dataset.visit||visit.billRequestedAt){
+  closeDialog();drawCustomerTracker();toast(visit?.id===t.dataset.visit&&!visit.closedAt?'La cuenta ya fue solicitada':'Esta visita ya terminó');return;
+ }
+ requestBill(mesa,'cliente');return;
+}
 if(t.dataset.tableToggle){const key=t.dataset.tableToggle;setTableEnabled(key,!isTableEnabled(key));drawProducts();drawCart();drawCustomerTracker();return}
 if(t.id==='table-v6-count-save'){const raw=Number($('table-v6-count-input')?.value);if(!Number.isFinite(raw)||raw<1||raw>36){toast('Elegí entre 1 y 36 mesas');return}cfg.tableCount=Math.round(raw);persist();drawAdmin();toast('Mesas actualizadas');return}
 if(t.dataset.openTableMenu){const url=new URL(location.href);url.searchParams.set('mesa',t.dataset.openTableMenu);url.searchParams.delete('panel');window.open(url.href,'_blank','noopener');return}
@@ -2717,7 +2728,8 @@ if(t.dataset.confirmClose){confirmClose(t.dataset.confirmClose);return}
 if(t.dataset.closeTable){closeTable(t.dataset.closeTable);return}
 if(t.id==='reset-demo-ask'){showDialog('Reiniciar pedidos de prueba',`<p>¿Querés empezar de cero? Se borrarán <b>los pedidos, las cuentas, el carrito y el seguimiento de esta demo en este navegador</b>. No se cambian los precios, la disponibilidad ni la personalización del local.</p><button class="primary full" id="reset-demo-confirm">Sí, empezar otra prueba</button><button class="secondary" id="keep-shopping" style="width:100%;margin-top:8px">Cancelar</button>`,true);return}
 if(t.id==='reset-demo-confirm'){resetTestOrders();return}
-if(t.id==='farewell-dismiss'){let own=allCustomerOrders(),sess=own.length?findSession(own[0].sessionId):null;if(sess?.closedAt){seenFarewells[sess.id]=true;storage.put(STORE+'-seen',seenFarewells)}closeDialog();drawCustomerTracker();return}
+if(t.id==='farewell-dismiss'){closeDialog();drawCustomerTracker();return}
+
 if(t.id==='how-it-works'){howItWorks();return}
 if(t.id==='how-close'){closeDialog();return}
 if(t.id==='qr-generate'){buildQrCards();return}
@@ -2778,8 +2790,8 @@ if(t.dataset.stock){sold[t.dataset.stock]=!t.checked;persist();drawAdminProducts
 if(t.dataset.price){let p=getP(t.dataset.price);if(!p)return;pricing[p.id]=Math.max(0,Number(t.value)||0);repriceCart();persist();drawProducts();drawCart();toast('Precio actualizado');return}
 if(t.dataset.units){stock[t.dataset.units]=t.value.trim()===''?null:Math.max(0,Math.round(Number(t.value)||0));persist();drawProducts();drawAdminProducts();toast('Stock actualizado');return}
 });
-window.addEventListener('storage',e=>{if(e.key===STORE+'-seen'){seenFarewells=storage.get(STORE+'-seen',{});drawCustomerTracker();return}if(e.key===STORE){let v=storage.get(STORE,{});data.splice(window.MENU_CATALOG.length,Infinity,...(v.additions||[]));drawFilters();cart=v.cart||[];orders=v.orders||[];sold=v.sold||{};pricing=v.pricing||{};stock=v.stock||{};productPhotos=v.productPhotos||{};sessions=v.sessions||{};sessionHistory=v.sessionHistory||{};tableAccess=v.tableAccess||{};cfg=localSettings({...cfg,...(v.cfg||{})});theme();drawProducts();drawCart();drawCustomerTracker();if(view==='admin')drawAdmin();checkFarewell()}});
-$('table-badge').textContent='Mesa '+mesa;$('side-table').textContent='Mesa '+mesa;theme();drawFilters();drawTableAccess();drawProducts();drawCart();drawCustomerTracker();setTimeout(checkFarewell,2000);
+window.addEventListener('storage',e=>{if(e.key===STORE){let v=storage.get(STORE,{});data.splice(window.MENU_CATALOG.length,Infinity,...(v.additions||[]));drawFilters();cart=v.cart||[];orders=v.orders||[];sold=v.sold||{};pricing=v.pricing||{};stock=v.stock||{};productPhotos=v.productPhotos||{};sessions=v.sessions||{};sessionHistory=v.sessionHistory||{};tableAccess=v.tableAccess||{};cfg=localSettings({...cfg,...(v.cfg||{})});theme();drawProducts();drawCart();drawCustomerTracker();if(view==='admin')drawAdmin()}});
+$('table-badge').textContent='Mesa '+mesa;$('side-table').textContent='Mesa '+mesa;theme();drawFilters();drawTableAccess();drawProducts();drawCart();drawCustomerTracker();
 })();
 </script>
 <script>/* QRCode by Kazuhiko Arase (MIT), bundled locally for offline QR generation */
