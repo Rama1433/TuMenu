@@ -2757,8 +2757,24 @@ function howItWorks(){
 function welcomeQR(){
  const params=new URLSearchParams(location.search);
  if(params.has('panel')&&!params.has('mesa'))return;
- $('monti-splash').hidden=true;
- howItWorks();
+ const splash=$('monti-splash');
+ if(splash.hidden)return;
+ splash.style.pointerEvents='auto';
+ function finishIntro(){
+  if(splash.hidden)return;
+  splash.hidden=true;
+  if(view==='customer'&&$('overlay').hidden)howItWorks();
+ }
+ if(typeof splash.getAnimations==='function'){
+  const exit=splash.getAnimations().find(a=>a.animationName==='v3-out');
+  if(exit)exit.finished.then(finishIntro,finishIntro);
+  else finishIntro();
+ }else{
+  splash.addEventListener('animationend',e=>{
+   if(e.target===splash&&e.animationName==='v3-out')finishIntro();
+  });
+  setTimeout(finishIntro,2100);
+ }
 }
 function startHighlights(){
  let lastDay=weekday(),newIds=data.filter(p=>fresh(p)).map(p=>p.id).join(',');
