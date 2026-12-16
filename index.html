@@ -5,13 +5,13 @@
 <meta name="theme-color" content="#005253"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
-<meta name="apple-mobile-web-app-title" content="Tu Menú"/>
+<meta name="apple-mobile-web-app-title" content="Monti"/>
 <meta name="mobile-web-app-capable" content="yes"/>
-<title>Tu Menú · Cartas digitales</title>
-<link id="app-favicon" rel="icon" type="image/svg+xml" href="branding/favicon.svg"/>
-<link id="app-touch-icon" rel="apple-touch-icon" sizes="180x180" href="branding/apple-touch-icon.png"/>
+<title>Monti · Bar de pastas y café</title>
+<link id="app-favicon" rel="icon" type="image/png" href="monti-192.png"/>
+<link id="app-touch-icon" rel="apple-touch-icon" sizes="180x180" href="monti-192.png"/>
 <link id="app-manifest" rel="manifest" href="manifest.webmanifest"/>
-<meta name="application-name" content="Tu Menú"/>
+<meta name="application-name" content="Monti"/>
 <style>
 :root{--bg:#f8f5f0;--paper:#fffcf8;--ink:#33241d;--muted:#806f64;--line:#e9dfd5;--accent:#b84435;--accent-dark:#7b2f25;--soft:#f6e8dd;--alt:#f2e8dd;--green:#4d7961;--shadow:0 12px 40px rgba(76,47,32,.075)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;-webkit-tap-highlight-color:transparent}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.48}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #db8b72;outline-offset:2px}img{max-width:100%}svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}a{color:inherit}small{color:var(--muted)}.hidden,[hidden]{display:none!important}
@@ -387,787 +387,1842 @@ html[data-theme="ocean"] .hero{background:#d5e8ea}html[data-theme="ocean"] .topl
  .identity-copy textarea{width:100%;resize:vertical;min-height:64px}
 }
 </style>
-</head>
+<style>@media(max-width:380px){.service-tabs button{min-width:0;white-space:normal;padding:9px 4px}}.pdfrow{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid #ddd}.pdfrow section{display:grid;grid-template-columns:minmax(0,1fr) minmax(95px,30%);gap:8px}.pdfrow input,.pdfrow select,#pdf-file{width:100%;min-width:0;font-size:16px;border:1px solid #dccfc2;border-radius:9px;padding:8px;background:white;color:var(--ink)}.pdfrow input[type=checkbox]{height:19px;accent-color:var(--accent)}.pdfrow small,.pdfrow section input[name=title]{grid-column:1/-1}.pdfbar{position:sticky;bottom:0;background:white;padding:10px 0}.pdfrow small{overflow-wrap:anywhere}</style></head>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol><symbol id="i-bag" viewBox="0 0 24 24"><path d="M4 8h16l-1 13H5L4 8ZM9 9V6a3 3 0 0 1 6 0v3"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 2h14v20l-3-2-4 2-4-2-3 2zM8 7h8M8 11h8M8 15h5"/></symbol><symbol id="i-plate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M2 3v17M22 3v17"/></symbol><symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4 7h13v7a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 9h3a2 2 0 0 1 0 5h-3M8 2v3M12 2v3"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M20 5c-2-2-5-2-7 0l-1 1-1-1c-2-2-5-2-7 0s-2 5 0 7l8 8 8-8c2-2 2-5 0-7z"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor"/></symbol><symbol id="i-social" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 11 6-4M9 13l6 4"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v6M14 11v6"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.2 6.5L22 9.5l-5 4.9 1.2 7L12 18l-6.2 3.4 1.2-7-5-4.9 6.8-1z"/></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h13v12H2zM15 10h4l3 4v4h-7M6 18a2 2 0 1 0 4 0M17 18a2 2 0 1 0 4 0"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M7 12V5h10v7M12 2l5 4-5 4M5 14v6h14v-6"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol><symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10H12V2Zm3 0a9 9 0 0 1 7 7h-7V2Z"/></symbol></svg>
-<div id="monti-splash" class="monti-splash" aria-hidden="true"><div class="splash-card"><img id="splash-logo" src="branding/logo-horizontal.svg" alt=""><strong id="splash-name" hidden></strong><span>Una carta para disfrutar</span><div class="splash-line"></div></div></div><div class="topline"></div>
-<header class="mast"><div class="mast-in"><div class="brand"><img id="logo" src="branding/logo-horizontal.svg" alt="Tu Menú — Cartas digitales"><div class="brand-text"><b id="brand-name">Monti</b><small id="brand-subtitle">Bar de pastas y café</small></div></div><div class="mast-controls"><div class="badge-lite" id="table-badge">Mesa 3</div><button class="ghost-btn" id="admin-toggle" aria-label="Cambiar entre menú y panel del local"><svg><use href="#i-grid"/></svg><span>Vista negocio</span></button><button class="icon-btn" id="header-cart" aria-label="Ver carrito"><svg><use href="#i-bag"/></svg><span class="cart-n" id="cart-count" hidden>0</span></button></div></div><div class="demo-ribbon"><strong>DEMO INTERACTIVA</strong> · Productos y precios ficticios. No se envían pedidos ni se procesan pagos reales.</div></header>
+<div id="monti-splash" class="monti-splash" aria-hidden="true"><div class="splash-card"><img id="splash-logo" src="monti.png" alt=""><strong id="splash-name" hidden></strong><span>Una carta para disfrutar</span><div class="splash-line"></div></div></div><div class="topline"></div>
+<header class="mast"><div class="mast-in"><div class="brand"><img id="logo" src="monti.png" alt="Monti"><div class="brand-text"><b id="brand-name">Monti</b><small id="brand-subtitle">Bar de pastas y café</small></div></div><div class="mast-controls"><div class="badge-lite" id="table-badge">Mesa 3</div><button class="ghost-btn" id="admin-toggle" aria-label="Cambiar entre menú y panel del local"><svg><use href="#i-grid"/></svg><span>Vista negocio</span></button><button class="icon-btn" id="header-cart" aria-label="Ver carrito"><svg><use href="#i-bag"/></svg><span class="cart-n" id="cart-count" hidden>0</span></button></div></div><div class="demo-ribbon"><strong>DEMO INTERACTIVA</strong> · No se envían pedidos ni se procesan pagos reales.</div></header>
 <div id="order-float" hidden aria-live="polite"></div>
 <main id="customer-view"><div class="wrap"><div id="table-access-banner" class="table-access-banner locked" role="status" aria-live="polite"></div><section id="customer-tracker" class="customer-tracker" hidden></section><section class="hero"><div class="hero-copy"><span class="eyebrow" id="hero-eyebrow">DESCUBRÍ · ELEGÍ · DISFRUTÁ</span><h1 id="hero-heading">Todo lo que te gusta,
 a un toque.</h1><p id="hero-intro">Explorá la carta, descubrí tus favoritos y hacé tu pedido de forma fácil y rápida.</p><button type="button" id="how-it-works" class="monti-help"><svg><use href="#i-share"/></svg> ¿Cómo funciona?</button></div><div class="hero-photos" aria-label="Ilustraciones originales de Tu Menú"><span class="hero-spark s1">✦</span><div class="hero-photo hero-art one" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M15 60c5-29 19-38 35-38s31 9 35 38M10 65h80M50 11v12"/><path d="M24 51q8-9 17-1 7-13 17-1 10-10 19 1"/><circle cx="50" cy="11" r="3"/></svg></div><div class="hero-photo hero-art two" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M22 38h52v32Q72 83 48 83T22 70Z"/><path d="M74 45q18-5 16 12-1 11-16 12M17 87h63M35 14q-7 8 0 17M53 12q-7 9 0 19"/></svg></div><div class="hero-photo hero-art three" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M19 69 49 28 80 69Z"/><path d="M19 69h61v13H19Z"/><path d="M30 58h41M38 46h22"/><circle cx="49" cy="23" r="5"/></svg></div><span class="hero-spark s2">✦</span></div></section>
-<div class="main-layout"><div class="main-col"><div class="sectiontop"><div><h2>Elegí algo rico</h2><p>Explorá nuestra carta a tu manera</p></div><div class="service-tabs" id="service-tabs"><button class="active" data-service="resto">Restaurante</button><button data-service="cafe">Cafetería</button><button data-service="casa">Para llevar</button></div></div>
-<div class="filterbar"><label class="search-box"><svg><use href="#i-search"/></svg><input id="search" type="search" placeholder="Buscá platos, cafés, postres…" autocomplete="off" aria-label="Buscar productos"></label><div class="chips" id="chips"></div></div><div id="products"></div><p class="info-note" id="catalog-note">Catálogo ficticio de demostración. Todos los productos y precios son ilustrativos; no corresponden a ningún comercio real.</p></div><aside class="checkout-side"><div class="side-title"><strong>Tu pedido</strong><span id="side-table">Mesa 3</span></div><div id="cart-side"></div></aside></div></div></main>
+<div class="main-layout"><div class="main-col"><div class="sectiontop"><div><h2>Elegí algo rico</h2><p>Explorá nuestra carta a tu manera</p></div><div class="service-tabs" id="service-tabs"><button class="active" data-service="resto">Restaurante</button><button data-service="cafe">Cafetería</button><button data-service="casa">Monti en Casa</button></div></div>
+<div class="filterbar"><label class="search-box"><svg><use href="#i-search"/></svg><input id="search" type="search" placeholder="Buscá platos, cafés, postres…" autocomplete="off" aria-label="Buscar productos"></label><div class="chips" id="chips"></div></div><div id="products"></div><p class="info-note" id="catalog-note">Carta de prueba · Consultá disponibilidad y precios con el local.</p></div><aside class="checkout-side"><div class="side-title"><strong>Tu pedido</strong><span id="side-table">Mesa 3</span></div><div id="cart-side"></div></aside></div></div></main>
 <section id="admin-view" hidden><div class="wrap"><div class="admin-hero"><div><span class="eyebrow">Panel de demostración</span><h2>Gestión de tu local</h2><p>Habilitá mesas y gestioná cada pedido directamente en su tarjeta. Esta demo comparte datos solo entre pestañas del mismo navegador.</p></div><button id="back-menu">← Ver menú</button></div><div class="admin-grid" id="metrics"></div><div class="admin-actions" id="admin-tabs"><button data-admin-tab="dashboard">Resumen</button><button class="active" data-admin-tab="tables">Mesas y cuentas</button><button data-admin-tab="orders">Pedidos</button><button data-admin-tab="products">Productos</button><button data-admin-tab="settings">Personalización</button></div><div id="admin-content"></div></div></section>
 <div class="mobile-cart" id="mobile-cart" hidden><button class="primary" id="mobile-cart-button"><span>Ver mi pedido · <span id="mobile-num">0</span> productos</span><span id="mobile-total">$0 →</span></button></div>
 <footer class="footer"><span id="footer-local">Monti · Demostración independiente. No es una carta oficial ni procesa pedidos o pagos reales.</span><span>Responsive · PC · Android · iPhone</span></footer>
 <div class="overlay" id="overlay" hidden><div id="dialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><div class="dlg-head"><h3 id="dialog-title"></h3><button class="closex" id="close-dialog" aria-label="Cerrar">×</button></div><div class="dialog-body" id="dialog-body"></div></div></div><div class="toast" id="toast" role="status"></div><div id="monti-qr-sheet" aria-hidden="true"></div>
 <script>/* Cambiar estos valores por los del local. Solo URLs HTTPS verificadas. */
 window.MENU_LOCAL_CONFIG={
-  "slug": "tumenu-demo",
-  "name": "Tu Menú",
-  "subtitle": "Cartas digitales interactivas",
+  "slug": "monti",
+  "name": "Monti",
+  "subtitle": "Bar de pastas y café",
   "theme": "terracotta",
   "template": "clasica",
   "businessType": "restaurant",
-  "logoData": "",
+  "logoData": "monti.png",
   "palette": null,
-  "heroEyebrow": "DESCUBRÍ · ELEGÍ · DISFRUTÁ",
-  "heroTitle": "Todo lo que te gusta,\na un toque.",
-  "heroDescription": "Explorá la carta, descubrí tus favoritos y hacé tu pedido de forma fácil y rápida.",
+  "heroEyebrow": "MONTI · BAR DE PASTAS Y CAFÉ",
+  "heroTitle": "La buena pasta\nse disfruta.",
+  "heroDescription": "Combiná tu pasta con la salsa que más te guste. También podés pedir algo de la cafetería o llevarte pastas frescas para cocinar en casa.",
   "instagram": "",
   "facebook": "",
   "tiktok": "",
   "googleReview": "",
   "farewell": "Esperamos que hayas disfrutado tu visita. ¡Te esperamos pronto!"
 };
-</script><script>/* Catálogo ficticio de demostración: ninguna carta ni precio pertenece a un comercio real. */
 window.MENU_CATALOG=[
-  {
-    "id": "demo-bruschettas",
-    "sec": "resto",
-    "cat": "Entradas",
-    "name": "Bruschettas de tomate",
-    "price": 7900,
-    "desc": "Tostadas con tomate fresco y albahaca.",
-    "photo": "",
-    "tag": "Vegetariano",
-    "opts": []
-  },
-  {
-    "id": "demo-papas-rusticas",
-    "sec": "resto",
-    "cat": "Entradas",
-    "name": "Papas rústicas",
-    "price": 9800,
-    "desc": "Papas al horno con dip casero.",
-    "photo": "",
-    "tag": "Para compartir",
-    "opts": [
-      {
-        "key": "dip",
-        "label": "Elegí un dip",
-        "multi": false,
-        "options": [
-          {
-            "name": "Alioli",
-            "price": 0
-          },
-          {
-            "name": "Salsa de yogur",
-            "price": 0
-          },
-          {
-            "name": "Salsa picante",
-            "price": 500
-          }
-        ]
-      }
+ {
+  "id": "noquis",
+  "sec": "resto",
+  "cat": "Pastas",
+  "name": "Ñoquis",
+  "price": 16000,
+  "desc": "Pastas caseras con la salsa que más te guste.",
+  "photo": "",
+  "tag": "Vegano disponible",
+  "opts": [
+   {
+    "key": "salsa",
+    "label": "Elegí tu salsa (una incluida)",
+    "multi": false,
+    "options": [
+     {
+      "name": "Tuco",
+      "price": 0
+     },
+     {
+      "name": "Blanca",
+      "price": 0
+     },
+     {
+      "name": "Rosa",
+      "price": 0
+     },
+     {
+      "name": "Crema",
+      "price": 0
+     },
+     {
+      "name": "Bolognesa",
+      "price": 5000
+     },
+     {
+      "name": "Pesto",
+      "price": 4000
+     },
+     {
+      "name": "Crema y hongos",
+      "price": 3000
+     },
+     {
+      "name": "Crema, panceta y cebolla",
+      "price": 3000
+     },
+     {
+      "name": "Cheddar",
+      "price": 3000
+     },
+     {
+      "name": "Carbonara",
+      "price": 3000
+     },
+     {
+      "name": "Mix de quesos",
+      "price": 3000
+     },
+     {
+      "name": "Caprese",
+      "price": 2000
+     }
     ]
-  },
-  {
-    "id": "demo-empanadas",
-    "sec": "resto",
-    "cat": "Entradas",
-    "name": "Empanadas artesanales",
-    "price": 7500,
-    "desc": "Porción de dos unidades.",
-    "photo": "",
-    "tag": "",
-    "opts": [
-      {
-        "key": "relleno",
-        "label": "Elegí el relleno",
-        "multi": false,
-        "options": [
-          {
-            "name": "Carne suave",
-            "price": 0
-          },
-          {
-            "name": "Pollo",
-            "price": 0
-          },
-          {
-            "name": "Verduras",
-            "price": 0
-          }
-        ]
-      }
+   },
+   {
+    "key": "extra",
+    "label": "¿Querés agregar algo?",
+    "multi": true,
+    "options": [
+     {
+      "name": "Meatballs",
+      "price": 8000
+     }
     ]
-  },
-  {
-    "id": "demo-hamburguesa",
-    "sec": "resto",
-    "cat": "Platos principales",
-    "name": "Hamburguesa de la casa",
-    "price": 17800,
-    "desc": "Medallón con vegetales y pan artesanal.",
-    "photo": "",
-    "tag": "Popular",
-    "opts": [
-      {
-        "key": "acompanamiento",
-        "label": "Elegí un acompañamiento",
-        "multi": false,
-        "options": [
-          {
-            "name": "Papas rústicas",
-            "price": 0
-          },
-          {
-            "name": "Ensalada",
-            "price": 0
-          },
-          {
-            "name": "Vegetales asados",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "key": "agregados",
-        "label": "¿Querés agregar algo?",
-        "multi": true,
-        "options": [
-          {
-            "name": "Queso extra",
-            "price": 1200
-          },
-          {
-            "name": "Salsa extra",
-            "price": 1500
-          },
-          {
-            "name": "Papas adicionales",
-            "price": 2600
-          }
-        ]
-      }
+   },
+   {
+    "key": "vegan",
+    "label": "Preferencias",
+    "multi": true,
+    "options": [
+     {
+      "name": "Preparación vegana",
+      "price": 0
+     }
     ]
-  },
-  {
-    "id": "demo-pollo",
-    "sec": "resto",
-    "cat": "Platos principales",
-    "name": "Pollo grillado",
-    "price": 17500,
-    "desc": "Pechuga grillada con guarnición a elección.",
-    "photo": "",
-    "tag": "",
-    "opts": [
-      {
-        "key": "acompanamiento",
-        "label": "Elegí un acompañamiento",
-        "multi": false,
-        "options": [
-          {
-            "name": "Papas rústicas",
-            "price": 0
-          },
-          {
-            "name": "Ensalada",
-            "price": 0
-          },
-          {
-            "name": "Vegetales asados",
-            "price": 0
-          }
-        ]
-      }
+   }
+  ]
+ },
+ {
+  "id": "fusillis",
+  "sec": "resto",
+  "cat": "Pastas",
+  "name": "Fusillis",
+  "price": 16000,
+  "desc": "Fusillis con salsa incluida a elección.",
+  "photo": "",
+  "tag": "",
+  "opts": [
+   {
+    "key": "salsa",
+    "label": "Elegí tu salsa (una incluida)",
+    "multi": false,
+    "options": [
+     {
+      "name": "Tuco",
+      "price": 0
+     },
+     {
+      "name": "Blanca",
+      "price": 0
+     },
+     {
+      "name": "Rosa",
+      "price": 0
+     },
+     {
+      "name": "Crema",
+      "price": 0
+     },
+     {
+      "name": "Bolognesa",
+      "price": 5000
+     },
+     {
+      "name": "Pesto",
+      "price": 4000
+     },
+     {
+      "name": "Crema y hongos",
+      "price": 3000
+     },
+     {
+      "name": "Crema, panceta y cebolla",
+      "price": 3000
+     },
+     {
+      "name": "Cheddar",
+      "price": 3000
+     },
+     {
+      "name": "Carbonara",
+      "price": 3000
+     },
+     {
+      "name": "Mix de quesos",
+      "price": 3000
+     },
+     {
+      "name": "Caprese",
+      "price": 2000
+     }
     ]
-  },
-  {
-    "id": "demo-pizza",
-    "sec": "resto",
-    "cat": "Platos principales",
-    "name": "Pizza de mozzarella",
-    "price": 18600,
-    "desc": "Pizza grande con salsa de tomate y mozzarella.",
-    "photo": "",
-    "tag": "",
-    "opts": [
-      {
-        "key": "agregados",
-        "label": "Agregados",
-        "multi": true,
-        "options": [
-          {
-            "name": "Tomate",
-            "price": 900
-          },
-          {
-            "name": "Aceitunas",
-            "price": 800
-          },
-          {
-            "name": "Rúcula",
-            "price": 1000
-          }
-        ]
-      }
+   },
+   {
+    "key": "extra",
+    "label": "¿Querés agregar algo?",
+    "multi": true,
+    "options": [
+     {
+      "name": "Meatballs",
+      "price": 8000
+     }
     ]
-  },
-  {
-    "id": "demo-sandwich-bondiola",
-    "sec": "resto",
-    "cat": "Platos principales",
-    "name": "Sándwich de cerdo braseado",
-    "price": 18200,
-    "desc": "Cerdo desmechado, vegetales y pan tostado.",
-    "photo": "",
-    "tag": "",
-    "opts": []
-  },
-  {
-    "id": "demo-wok",
-    "sec": "resto",
-    "cat": "Platos principales",
-    "name": "Wok de vegetales",
-    "price": 16200,
-    "desc": "Salteado de vegetales frescos y arroz.",
-    "photo": "",
-    "tag": "Vegano",
-    "opts": []
-  },
-  {
-    "id": "demo-bowl",
-    "sec": "resto",
-    "cat": "Opciones veggie",
-    "name": "Bowl mediterráneo",
-    "price": 15900,
-    "desc": "Arroz, vegetales, hummus y semillas.",
-    "photo": "",
-    "tag": "Vegano",
-    "opts": []
-  },
-  {
-    "id": "demo-tarta",
-    "sec": "resto",
-    "cat": "Opciones veggie",
-    "name": "Tarta de verduras",
-    "price": 14200,
-    "desc": "Tarta casera con ensalada de estación.",
-    "photo": "",
-    "tag": "Vegetariano",
-    "opts": []
-  },
-  {
-    "id": "demo-brownie",
-    "sec": "resto",
-    "cat": "Postres",
-    "name": "Brownie con helado",
-    "price": 9200,
-    "desc": "Brownie tibio y una bocha de helado.",
-    "photo": "",
-    "tag": "",
-    "opts": [
-      {
-        "key": "sabor",
-        "label": "Elegí el sabor",
-        "multi": false,
-        "options": [
-          {
-            "name": "Crema",
-            "price": 0
-          },
-          {
-            "name": "Chocolate",
-            "price": 0
-          },
-          {
-            "name": "Frutilla",
-            "price": 0
-          }
-        ]
-      }
+   }
+  ]
+ },
+ {
+  "id": "spaghetti",
+  "sec": "resto",
+  "cat": "Pastas",
+  "name": "Spaghetti",
+  "price": 16000,
+  "desc": "Clásicos spaghetti con salsa incluida a elección.",
+  "photo": "",
+  "tag": "",
+  "opts": [
+   {
+    "key": "salsa",
+    "label": "Elegí tu salsa (una incluida)",
+    "multi": false,
+    "options": [
+     {
+      "name": "Tuco",
+      "price": 0
+     },
+     {
+      "name": "Blanca",
+      "price": 0
+     },
+     {
+      "name": "Rosa",
+      "price": 0
+     },
+     {
+      "name": "Crema",
+      "price": 0
+     },
+     {
+      "name": "Bolognesa",
+      "price": 5000
+     },
+     {
+      "name": "Pesto",
+      "price": 4000
+     },
+     {
+      "name": "Crema y hongos",
+      "price": 3000
+     },
+     {
+      "name": "Crema, panceta y cebolla",
+      "price": 3000
+     },
+     {
+      "name": "Cheddar",
+      "price": 3000
+     },
+     {
+      "name": "Carbonara",
+      "price": 3000
+     },
+     {
+      "name": "Mix de quesos",
+      "price": 3000
+     },
+     {
+      "name": "Caprese",
+      "price": 2000
+     }
     ]
-  },
-  {
-    "id": "demo-flan",
-    "sec": "resto",
-    "cat": "Postres",
-    "name": "Flan casero",
-    "price": 7800,
-    "desc": "Flan de vainilla con caramelo.",
-    "photo": "",
-    "tag": "",
-    "opts": [
-      {
-        "key": "agregado",
-        "label": "Agregado",
-        "multi": true,
-        "options": [
-          {
-            "name": "Dulce de leche",
-            "price": 700
-          },
-          {
-            "name": "Crema",
-            "price": 700
-          }
-        ]
-      }
+   },
+   {
+    "key": "extra",
+    "label": "¿Querés agregar algo?",
+    "multi": true,
+    "options": [
+     {
+      "name": "Meatballs",
+      "price": 8000
+     }
     ]
-  },
-  {
-    "id": "demo-frutas",
-    "sec": "resto",
-    "cat": "Postres",
-    "name": "Copa de frutas",
-    "price": 7600,
-    "desc": "Frutas de estación servidas frescas.",
-    "photo": "",
-    "tag": "Vegano",
-    "opts": []
-  },
-  {
-    "id": "demo-limonada",
-    "sec": "resto",
-    "cat": "Bebidas",
-    "name": "Limonada clásica",
-    "price": 5500,
-    "desc": "Limón exprimido, agua y hielo.",
-    "photo": "",
-    "tag": "",
-    "opts": []
-  },
-  {
-    "id": "demo-agua",
-    "sec": "resto",
-    "cat": "Bebidas",
-    "name": "Agua mineral",
-    "price": 3800,
-    "desc": "Botella individual.",
-    "photo": "",
-    "tag": "",
-    "opts": [
-      {
-        "key": "tipo",
-        "label": "Elegí una opción",
-        "multi": false,
-        "options": [
-          {
-            "name": "Con gas",
-            "price": 0
-          },
-          {
-            "name": "Sin gas",
-            "price": 0
-          }
-        ]
-      }
+   }
+  ]
+ },
+ {
+  "id": "ravioles",
+  "sec": "resto",
+  "cat": "Pastas",
+  "name": "Ravioles",
+  "price": 19000,
+  "desc": "Rellenos de ricota o pollo y verdura.",
+  "photo": "",
+  "tag": "",
+  "opts": [
+   {
+    "key": "relleno",
+    "label": "Elegí el relleno",
+    "multi": false,
+    "options": [
+     {
+      "name": "Ricota",
+      "price": 0
+     },
+     {
+      "name": "Pollo y verdura",
+      "price": 0
+     }
     ]
-  },
-  {
-    "id": "demo-espresso",
-    "sec": "cafe",
-    "cat": "Cafés",
-    "name": "Café espresso",
-    "price": 3700,
-    "desc": "Café corto de tueste medio.",
-    "photo": "",
-    "tag": "",
-    "opts": []
-  },
-  {
-    "id": "demo-cappuccino",
-    "sec": "cafe",
-    "cat": "Cafés",
-    "name": "Cappuccino",
-    "price": 5600,
-    "desc": "Espresso, leche y espuma suave.",
-    "photo": "",
-    "tag": "",
-    "opts": [
-      {
-        "key": "tamano",
-        "label": "Elegí el tamaño",
-        "multi": false,
-        "options": [
-          {
-            "name": "Mediano",
-            "price": 0
-          },
-          {
-            "name": "Grande",
-            "price": 1300
-          }
-        ]
-      },
-      {
-        "key": "leche",
-        "label": "Elegí la leche",
-        "multi": false,
-        "options": [
-          {
-            "name": "Tradicional",
-            "price": 0
-          },
-          {
-            "name": "Sin lactosa",
-            "price": 600
-          },
-          {
-            "name": "Vegetal",
-            "price": 1100
-          }
-        ]
-      }
+   },
+   {
+    "key": "salsa",
+    "label": "Elegí tu salsa (una incluida)",
+    "multi": false,
+    "options": [
+     {
+      "name": "Tuco",
+      "price": 0
+     },
+     {
+      "name": "Blanca",
+      "price": 0
+     },
+     {
+      "name": "Rosa",
+      "price": 0
+     },
+     {
+      "name": "Crema",
+      "price": 0
+     },
+     {
+      "name": "Bolognesa",
+      "price": 5000
+     },
+     {
+      "name": "Pesto",
+      "price": 4000
+     },
+     {
+      "name": "Crema y hongos",
+      "price": 3000
+     },
+     {
+      "name": "Crema, panceta y cebolla",
+      "price": 3000
+     },
+     {
+      "name": "Cheddar",
+      "price": 3000
+     },
+     {
+      "name": "Carbonara",
+      "price": 3000
+     },
+     {
+      "name": "Mix de quesos",
+      "price": 3000
+     },
+     {
+      "name": "Caprese",
+      "price": 2000
+     }
     ]
-  },
-  {
-    "id": "demo-cafe-leche",
-    "sec": "cafe",
-    "cat": "Cafés",
-    "name": "Café con leche",
-    "price": 4900,
-    "desc": "Espresso con leche caliente.",
-    "photo": "",
-    "tag": "",
-    "opts": [
-      {
-        "key": "tamano",
-        "label": "Elegí el tamaño",
-        "multi": false,
-        "options": [
-          {
-            "name": "Mediano",
-            "price": 0
-          },
-          {
-            "name": "Grande",
-            "price": 1300
-          }
-        ]
-      },
-      {
-        "key": "leche",
-        "label": "Elegí la leche",
-        "multi": false,
-        "options": [
-          {
-            "name": "Tradicional",
-            "price": 0
-          },
-          {
-            "name": "Sin lactosa",
-            "price": 600
-          },
-          {
-            "name": "Vegetal",
-            "price": 1100
-          }
-        ]
-      }
+   },
+   {
+    "key": "extra",
+    "label": "¿Querés agregar algo?",
+    "multi": true,
+    "options": [
+     {
+      "name": "Meatballs",
+      "price": 8000
+     }
     ]
-  },
-  {
-    "id": "demo-te",
-    "sec": "cafe",
-    "cat": "Infusiones",
-    "name": "Té en hebras",
-    "price": 4500,
-    "desc": "Infusión con selección de variedades.",
-    "photo": "",
-    "tag": "",
-    "opts": [
-      {
-        "key": "te",
-        "label": "Variedad",
-        "multi": false,
-        "options": [
-          {
-            "name": "Negro",
-            "price": 0
-          },
-          {
-            "name": "Verde",
-            "price": 0
-          },
-          {
-            "name": "Frutos rojos",
-            "price": 0
-          }
-        ]
-      }
+   }
+  ]
+ },
+ {
+  "id": "volcan",
+  "sec": "resto",
+  "cat": "Pastas",
+  "name": "Volcán de ñoquis",
+  "price": 22000,
+  "desc": "Especial de ñoquis. Opción vegana disponible.",
+  "photo": "",
+  "tag": "Vegano disponible",
+  "opts": [
+   {
+    "key": "salsa",
+    "label": "Elegí tu salsa (una incluida)",
+    "multi": false,
+    "options": [
+     {
+      "name": "Tuco",
+      "price": 0
+     },
+     {
+      "name": "Blanca",
+      "price": 0
+     },
+     {
+      "name": "Rosa",
+      "price": 0
+     },
+     {
+      "name": "Crema",
+      "price": 0
+     },
+     {
+      "name": "Bolognesa",
+      "price": 5000
+     },
+     {
+      "name": "Pesto",
+      "price": 4000
+     },
+     {
+      "name": "Crema y hongos",
+      "price": 3000
+     },
+     {
+      "name": "Crema, panceta y cebolla",
+      "price": 3000
+     },
+     {
+      "name": "Cheddar",
+      "price": 3000
+     },
+     {
+      "name": "Carbonara",
+      "price": 3000
+     },
+     {
+      "name": "Mix de quesos",
+      "price": 3000
+     },
+     {
+      "name": "Caprese",
+      "price": 2000
+     }
     ]
-  },
-  {
-    "id": "demo-chai",
-    "sec": "cafe",
-    "cat": "Infusiones",
-    "name": "Chai latte",
-    "price": 6100,
-    "desc": "Bebida especiada con leche caliente.",
-    "photo": "",
-    "tag": "",
-    "opts": [
-      {
-        "key": "leche",
-        "label": "Elegí la leche",
-        "multi": false,
-        "options": [
-          {
-            "name": "Tradicional",
-            "price": 0
-          },
-          {
-            "name": "Sin lactosa",
-            "price": 600
-          },
-          {
-            "name": "Vegetal",
-            "price": 1100
-          }
-        ]
-      }
+   },
+   {
+    "key": "extra",
+    "label": "¿Querés agregar algo?",
+    "multi": true,
+    "options": [
+     {
+      "name": "Meatballs",
+      "price": 8000
+     }
     ]
-  },
-  {
-    "id": "demo-combo",
-    "sec": "cafe",
-    "cat": "Desayunos",
-    "name": "Combo café y tostadas",
-    "price": 9700,
-    "desc": "Bebida caliente y tostadas con queso crema.",
-    "photo": "",
-    "tag": "",
-    "opts": [
-      {
-        "key": "leche",
-        "label": "Elegí la leche",
-        "multi": false,
-        "options": [
-          {
-            "name": "Tradicional",
-            "price": 0
-          },
-          {
-            "name": "Sin lactosa",
-            "price": 600
-          },
-          {
-            "name": "Vegetal",
-            "price": 1100
-          }
-        ]
-      }
+   },
+   {
+    "key": "vegan",
+    "label": "Preferencias",
+    "multi": true,
+    "options": [
+     {
+      "name": "Preparación vegana",
+      "price": 0
+     }
     ]
-  },
-  {
-    "id": "demo-palta",
-    "sec": "cafe",
-    "cat": "Desayunos",
-    "name": "Tostada con palta",
-    "price": 11900,
-    "desc": "Pan de campo, palta y semillas.",
-    "photo": "",
-    "tag": "Vegetariano",
-    "opts": []
-  },
-  {
-    "id": "demo-tostado",
-    "sec": "cafe",
-    "cat": "Desayunos",
-    "name": "Tostado clásico",
-    "price": 9200,
-    "desc": "Pan dorado con jamón y queso.",
-    "photo": "",
-    "tag": "",
-    "opts": []
-  },
-  {
-    "id": "demo-cookie",
-    "sec": "cafe",
-    "cat": "Dulces",
-    "name": "Cookie de chocolate",
-    "price": 4300,
-    "desc": "Galleta artesanal con chips de chocolate.",
-    "photo": "",
-    "tag": "",
-    "opts": []
-  },
-  {
-    "id": "demo-torta",
-    "sec": "cafe",
-    "cat": "Dulces",
-    "name": "Porción de torta",
-    "price": 8400,
-    "desc": "Elegí entre las opciones del día.",
-    "photo": "",
-    "tag": "",
-    "opts": [
-      {
-        "key": "sabor",
-        "label": "Elegí el sabor",
-        "multi": false,
-        "options": [
-          {
-            "name": "Chocolate",
-            "price": 0
-          },
-          {
-            "name": "Vainilla",
-            "price": 0
-          },
-          {
-            "name": "Frutas",
-            "price": 0
-          }
-        ]
-      }
+   }
+  ]
+ },
+ {
+  "id": "mac",
+  "sec": "resto",
+  "cat": "Especiales",
+  "name": "Mac & Cheese",
+  "price": 22000,
+  "desc": "Macarrones con cheddar, muzza, panceta y ciboulette.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "brasato",
+  "sec": "resto",
+  "cat": "Especiales",
+  "name": "Grand Brasato Raviolo",
+  "price": 27000,
+  "desc": "Ternera braseada, centro de reggianito fundido y manteca de salvia.",
+  "photo": "",
+  "tag": "Nuevo",
+  "opts": []
+ },
+ {
+  "id": "batata",
+  "sec": "resto",
+  "cat": "Especiales",
+  "name": "Batata Supremo",
+  "price": 28000,
+  "desc": "Raviolones de batata, crema, champiñones, cherry, panceta y pollo.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "lasagna",
+  "sec": "resto",
+  "cat": "Lasagnas",
+  "name": "Lasagna clásica",
+  "price": 26000,
+  "desc": "Bolognesa y muzza gratinada sobre salsa blanca.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "lasagna-verde",
+  "sec": "resto",
+  "cat": "Lasagnas",
+  "name": "Lasagna de espinaca",
+  "price": 26000,
+  "desc": "Ricota y muzza gratinada sobre salsa de tomate.",
+  "photo": "",
+  "tag": "Vegetariano",
+  "opts": []
+ },
+ {
+  "id": "empanada",
+  "sec": "resto",
+  "cat": "Entradas",
+  "name": "Empanada de carne frita",
+  "price": 4500,
+  "desc": "Empanada frita, ideal para empezar.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "papas-cheddar",
+  "sec": "resto",
+  "cat": "Entradas",
+  "name": "Papas con cheddar",
+  "price": 7900,
+  "desc": "Papas con cheddar, panceta y ciboulette.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "suprema",
+  "sec": "resto",
+  "cat": "Milanesas",
+  "name": "Suprema con guarnición",
+  "price": 22000,
+  "desc": "Elegí ensalada, spaghetti o papas fritas.",
+  "photo": "",
+  "tag": "",
+  "opts": [
+   {
+    "key": "guarnicion",
+    "label": "Elegí la guarnición",
+    "multi": false,
+    "options": [
+     {
+      "name": "Papas fritas",
+      "price": 0
+     },
+     {
+      "name": "Spaghetti",
+      "price": 0
+     },
+     {
+      "name": "Ensalada",
+      "price": 0
+     }
     ]
-  },
-  {
-    "id": "demo-cafe-frio",
-    "sec": "cafe",
-    "cat": "Bebidas frías",
-    "name": "Café frío",
-    "price": 6300,
-    "desc": "Café suave servido con hielo.",
-    "photo": "",
-    "tag": "",
-    "opts": [
-      {
-        "key": "leche",
-        "label": "Elegí la leche",
-        "multi": false,
-        "options": [
-          {
-            "name": "Tradicional",
-            "price": 0
-          },
-          {
-            "name": "Sin lactosa",
-            "price": 600
-          },
-          {
-            "name": "Vegetal",
-            "price": 1100
-          }
-        ]
-      }
+   }
+  ]
+ },
+ {
+  "id": "suprema-napo",
+  "sec": "resto",
+  "cat": "Milanesas",
+  "name": "Suprema Napo",
+  "price": 24000,
+  "desc": "Suprema napolitana con guarnición.",
+  "photo": "",
+  "tag": "",
+  "opts": [
+   {
+    "key": "guarnicion",
+    "label": "Elegí la guarnición",
+    "multi": false,
+    "options": [
+     {
+      "name": "Papas fritas",
+      "price": 0
+     },
+     {
+      "name": "Spaghetti",
+      "price": 0
+     },
+     {
+      "name": "Ensalada",
+      "price": 0
+     }
     ]
-  },
-  {
-    "id": "demo-jugo",
-    "sec": "cafe",
-    "cat": "Bebidas frías",
-    "name": "Jugo exprimido",
-    "price": 5900,
-    "desc": "Jugo natural de naranja.",
-    "photo": "",
-    "tag": "",
-    "opts": []
-  },
-  {
-    "id": "demo-bagel",
-    "sec": "casa",
-    "cat": "Comidas para llevar",
-    "name": "Bagel de pollo",
-    "price": 12100,
-    "desc": "Bagel con pollo, hojas verdes y aderezo.",
-    "photo": "",
-    "tag": "",
-    "opts": []
-  },
-  {
-    "id": "demo-wrap",
-    "sec": "casa",
-    "cat": "Comidas para llevar",
-    "name": "Wrap vegetariano",
-    "price": 11200,
-    "desc": "Tortilla con vegetales, hummus y semillas.",
-    "photo": "",
-    "tag": "Vegetariano",
-    "opts": []
-  },
-  {
-    "id": "demo-sandwich",
-    "sec": "casa",
-    "cat": "Comidas para llevar",
-    "name": "Sándwich de queso",
-    "price": 10800,
-    "desc": "Pan artesanal, quesos y tomates.",
-    "photo": "",
-    "tag": "Vegetariano",
-    "opts": []
-  },
-  {
-    "id": "demo-ensalada",
-    "sec": "casa",
-    "cat": "Comidas para llevar",
-    "name": "Ensalada en bowl",
-    "price": 12900,
-    "desc": "Vegetales frescos y aderezo aparte.",
-    "photo": "",
-    "tag": "Vegano",
-    "opts": []
-  },
-  {
-    "id": "demo-iced-latte",
-    "sec": "casa",
-    "cat": "Bebidas para llevar",
-    "name": "Iced latte",
-    "price": 6500,
-    "desc": "Café con leche fría y hielo.",
-    "photo": "",
-    "tag": "",
-    "opts": [
-      {
-        "key": "leche",
-        "label": "Elegí la leche",
-        "multi": false,
-        "options": [
-          {
-            "name": "Tradicional",
-            "price": 0
-          },
-          {
-            "name": "Sin lactosa",
-            "price": 600
-          },
-          {
-            "name": "Vegetal",
-            "price": 1100
-          }
-        ]
-      }
+   }
+  ]
+ },
+ {
+  "id": "mac-mila",
+  "sec": "resto",
+  "cat": "Milanesas",
+  "name": "Mac & Mila Suprema",
+  "price": 25000,
+  "desc": "Suprema con macarrones, cheddar y papas fritas.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "caesar",
+  "sec": "resto",
+  "cat": "Ensaladas",
+  "name": "Ensalada Caesar",
+  "price": 15000,
+  "desc": "Mix de verdes, pollo grillé, panceta y queso reggianito.",
+  "photo": "",
+  "tag": "",
+  "opts": [
+   {
+    "key": "crispy",
+    "label": "Personalizá tu ensalada",
+    "multi": true,
+    "options": [
+     {
+      "name": "Cambiar a pollo crispy",
+      "price": 2500
+     }
     ]
-  },
-  {
-    "id": "demo-agua-sab",
-    "sec": "casa",
-    "cat": "Bebidas para llevar",
-    "name": "Agua saborizada",
-    "price": 4700,
-    "desc": "Bebida sin alcohol, variedad del día.",
-    "photo": "",
-    "tag": "",
-    "opts": []
-  },
-  {
-    "id": "demo-cookie-llevar",
-    "sec": "casa",
-    "cat": "Dulces para llevar",
-    "name": "Cookie artesanal",
-    "price": 4300,
-    "desc": "Galleta con chocolate para acompañar.",
-    "photo": "",
-    "tag": "",
-    "opts": []
-  },
-  {
-    "id": "demo-brownie-llevar",
-    "sec": "casa",
-    "cat": "Dulces para llevar",
-    "name": "Mini brownie",
-    "price": 6100,
-    "desc": "Porción de brownie para llevar.",
-    "photo": "",
-    "tag": "",
-    "opts": []
-  }
+   }
+  ]
+ },
+ {
+  "id": "mediterranea",
+  "sec": "resto",
+  "cat": "Ensaladas",
+  "name": "Mediterránea",
+  "price": 15000,
+  "desc": "Fusillis, rúcula, pollo, cherry y láminas de reggianito.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "chocotorta",
+  "sec": "resto",
+  "cat": "Postres",
+  "name": "Chocotorta",
+  "price": 7000,
+  "desc": "Porción de chocotorta.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "mini-choco",
+  "sec": "resto",
+  "cat": "Postres",
+  "name": "Mini chocotorta",
+  "price": 3500,
+  "desc": "Una versión más pequeña del clásico.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "tiramisu",
+  "sec": "resto",
+  "cat": "Postres",
+  "name": "Tiramisú",
+  "price": 6500,
+  "desc": "Postre clásico italiano.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "flan",
+  "sec": "resto",
+  "cat": "Postres",
+  "name": "Flan",
+  "price": 3800,
+  "desc": "Flan tradicional.",
+  "photo": "",
+  "tag": "",
+  "opts": [
+   {
+    "key": "ddl",
+    "label": "Agregados",
+    "multi": true,
+    "options": [
+     {
+      "name": "Dulce de leche",
+      "price": 2500
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "agua",
+  "sec": "resto",
+  "cat": "Bebidas",
+  "name": "Agua con o sin gas",
+  "price": 4000,
+  "desc": "Agua mineral.",
+  "photo": "",
+  "tag": "",
+  "opts": [
+   {
+    "key": "tipo",
+    "label": "Tipo de agua",
+    "multi": false,
+    "options": [
+     {
+      "name": "Con gas",
+      "price": 0
+     },
+     {
+      "name": "Sin gas",
+      "price": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sifon",
+  "sec": "resto",
+  "cat": "Bebidas",
+  "name": "Sifón 650 cc",
+  "price": 3800,
+  "desc": "Soda en sifón.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "gaseosa",
+  "sec": "resto",
+  "cat": "Bebidas",
+  "name": "Gaseosas",
+  "price": 4500,
+  "desc": "Elegí tu gaseosa al pedir.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "jarra-limon1",
+  "sec": "resto",
+  "cat": "Bebidas",
+  "name": "Jarra de limón 1 L",
+  "price": 8500,
+  "desc": "Limonada de un litro.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "jarra-limon05",
+  "sec": "resto",
+  "cat": "Bebidas",
+  "name": "Jarra de limón ½ L",
+  "price": 4500,
+  "desc": "Limonada de medio litro.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "exprimido-rest",
+  "sec": "resto",
+  "cat": "Bebidas",
+  "name": "Exprimido de naranja",
+  "price": 5500,
+  "desc": "Jugo natural de naranja.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "licuado-rest",
+  "sec": "resto",
+  "cat": "Bebidas",
+  "name": "Licuado de banana",
+  "price": 6500,
+  "desc": "Licuado fresco de banana.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "limon-frozen",
+  "sec": "resto",
+  "cat": "Bebidas",
+  "name": "Limonada frozen",
+  "price": 5000,
+  "desc": "Limonada frozen.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "limon-menta",
+  "sec": "resto",
+  "cat": "Bebidas",
+  "name": "Frozen menta y jengibre",
+  "price": 5500,
+  "desc": "Limonada frozen con menta y jengibre.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "smoothie-rest",
+  "sec": "resto",
+  "cat": "Bebidas",
+  "name": "Smoothie de frutas",
+  "price": 6000,
+  "desc": "Frutilla o frutos rojos.",
+  "photo": "",
+  "tag": "",
+  "opts": [
+   {
+    "key": "sabor",
+    "label": "Elegí el sabor",
+    "multi": false,
+    "options": [
+     {
+      "name": "Frutilla",
+      "price": 0
+     },
+     {
+      "name": "Frutos rojos",
+      "price": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cinzano",
+  "sec": "resto",
+  "cat": "Con alcohol",
+  "name": "Cinzano",
+  "price": 7000,
+  "desc": "Aperitivo.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "campari",
+  "sec": "resto",
+  "cat": "Con alcohol",
+  "name": "Campari",
+  "price": 8500,
+  "desc": "Aperitivo.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "estrella",
+  "sec": "resto",
+  "cat": "Con alcohol",
+  "name": "Estrella Galicia 473 cc",
+  "price": 7000,
+  "desc": "Cerveza en lata.",
+  "photo": "",
+  "tag": "Nuevo",
+  "opts": []
+ },
+ {
+  "id": "malbec375",
+  "sec": "resto",
+  "cat": "Vinos",
+  "name": "Santa Julia Malbec 375 cc",
+  "price": 9900,
+  "desc": "Botella de 375 cc.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "malbec750",
+  "sec": "resto",
+  "cat": "Vinos",
+  "name": "Santa Julia Malbec 750 cc",
+  "price": 14500,
+  "desc": "Botella de 750 cc.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "chardonnay375",
+  "sec": "resto",
+  "cat": "Vinos",
+  "name": "Santa Julia Chardonnay 375 cc",
+  "price": 9900,
+  "desc": "Botella de 375 cc.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "chardonnay750",
+  "sec": "resto",
+  "cat": "Vinos",
+  "name": "Santa Julia Chardonnay 750 cc",
+  "price": 14500,
+  "desc": "Botella de 750 cc.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "reserva750",
+  "sec": "resto",
+  "cat": "Vinos",
+  "name": "Santa Julia Reserva Malbec 750 cc",
+  "price": 16500,
+  "desc": "Botella de 750 cc.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "zuccardi375",
+  "sec": "resto",
+  "cat": "Vinos",
+  "name": "Zuccardi Serie A Malbec 375 cc",
+  "price": 13900,
+  "desc": "Botella de 375 cc.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "zuccardi750",
+  "sec": "resto",
+  "cat": "Vinos",
+  "name": "Zuccardi Serie A Malbec 750 cc",
+  "price": 23500,
+  "desc": "Botella de 750 cc.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "tardia",
+  "sec": "resto",
+  "cat": "Vinos",
+  "name": "Santa Julia Cosecha Tardía 500 cc",
+  "price": 16000,
+  "desc": "Botella de 500 cc.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "focacci-mila",
+  "sec": "resto",
+  "cat": "Focacci",
+  "name": "Focacci Mila Clásica",
+  "price": 19900,
+  "desc": "Milanesa de pollo o carne, lechuga, tomate, mayonesa ahumada y papas fritas.",
+  "photo": "",
+  "tag": "",
+  "opts": [
+   {
+    "key": "carne",
+    "label": "Elegí tu milanesa",
+    "multi": false,
+    "options": [
+     {
+      "name": "Pollo",
+      "price": 0
+     },
+     {
+      "name": "Carne",
+      "price": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "focacci-caesar",
+  "sec": "resto",
+  "cat": "Focacci",
+  "name": "Focacci Caesar Chicken",
+  "price": 19000,
+  "desc": "Pollo grillé, lechuga, panceta, queso, salsa Caesar y papas fritas.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "focacci-morta",
+  "sec": "resto",
+  "cat": "Focacci",
+  "name": "Focacci Mortadela con Pistacho",
+  "price": 16900,
+  "desc": "Mortadela, rúcula, albahaca, queso crema, oliva, cherry confitado y papas fritas.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "lunes",
+  "sec": "resto",
+  "cat": "Menú semanal",
+  "name": "Lunes · Caesar crispy",
+  "price": 17500,
+  "desc": "Menú del día: incluye limonada o gaseosa y mousse de chocolate.",
+  "photo": "",
+  "tag": "Menú semanal",
+  "opts": [
+   {
+    "key": "bebida",
+    "label": "Bebida incluida",
+    "multi": false,
+    "options": [
+     {
+      "name": "Limonada",
+      "price": 0
+     },
+     {
+      "name": "Gaseosa",
+      "price": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "martes",
+  "sec": "resto",
+  "cat": "Menú semanal",
+  "name": "Martes · Carbonara spaghetti",
+  "price": 17500,
+  "desc": "Incluye limonada o gaseosa y mousse de chocolate.",
+  "photo": "",
+  "tag": "Menú semanal",
+  "opts": [
+   {
+    "key": "bebida",
+    "label": "Bebida incluida",
+    "multi": false,
+    "options": [
+     {
+      "name": "Limonada",
+      "price": 0
+     },
+     {
+      "name": "Gaseosa",
+      "price": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "miercoles",
+  "sec": "resto",
+  "cat": "Menú semanal",
+  "name": "Miércoles · Suprema caprese",
+  "price": 17500,
+  "desc": "Con papas. Incluye limonada o gaseosa y mousse de chocolate.",
+  "photo": "",
+  "tag": "Menú semanal",
+  "opts": [
+   {
+    "key": "bebida",
+    "label": "Bebida incluida",
+    "multi": false,
+    "options": [
+     {
+      "name": "Limonada",
+      "price": 0
+     },
+     {
+      "name": "Gaseosa",
+      "price": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "jueves",
+  "sec": "resto",
+  "cat": "Menú semanal",
+  "name": "Jueves · Ñoquis",
+  "price": 17500,
+  "desc": "Salsa rosa, tuco o blanca. Incluye bebida y mousse.",
+  "photo": "",
+  "tag": "Menú semanal",
+  "opts": [
+   {
+    "key": "salsa",
+    "label": "Elegí tu salsa",
+    "multi": false,
+    "options": [
+     {
+      "name": "Rosa",
+      "price": 0
+     },
+     {
+      "name": "Tuco",
+      "price": 0
+     },
+     {
+      "name": "Blanca",
+      "price": 0
+     }
+    ]
+   },
+   {
+    "key": "bebida",
+    "label": "Bebida incluida",
+    "multi": false,
+    "options": [
+     {
+      "name": "Limonada",
+      "price": 0
+     },
+     {
+      "name": "Gaseosa",
+      "price": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "viernes",
+  "sec": "resto",
+  "cat": "Menú semanal",
+  "name": "Viernes · Focacci",
+  "price": 17500,
+  "desc": "Focacci a elección. Incluye bebida y mousse.",
+  "photo": "",
+  "tag": "Menú semanal",
+  "opts": [
+   {
+    "key": "focacci",
+    "label": "Elegí tu focacci",
+    "multi": false,
+    "options": [
+     {
+      "name": "Mila Clásica",
+      "price": 0
+     },
+     {
+      "name": "Caesar Chicken",
+      "price": 0
+     },
+     {
+      "name": "Mortadela con Pistacho",
+      "price": 0
+     }
+    ]
+   },
+   {
+    "key": "bebida",
+    "label": "Bebida incluida",
+    "multi": false,
+    "options": [
+     {
+      "name": "Limonada",
+      "price": 0
+     },
+     {
+      "name": "Gaseosa",
+      "price": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kid-papas",
+  "sec": "resto",
+  "cat": "Menú kids",
+  "name": "Chicken Fingers + papas",
+  "price": 16000,
+  "desc": "Incluye mini chocotorta y bebida.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "kid-spaghetti",
+  "sec": "resto",
+  "cat": "Menú kids",
+  "name": "Chicken Fingers + spaghetti",
+  "price": 16000,
+  "desc": "Incluye mini chocotorta y bebida.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "cafe-chico",
+  "sec": "cafe",
+  "cat": "Para tomar",
+  "name": "Café chico",
+  "price": 2900,
+  "desc": "Un clásico para cualquier momento.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "cafe-jarrito",
+  "sec": "cafe",
+  "cat": "Para tomar",
+  "name": "Café en jarrito",
+  "price": 2999,
+  "desc": "Café servido en jarrito.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "cafe-doble",
+  "sec": "cafe",
+  "cat": "Para tomar",
+  "name": "Café doble / café con leche",
+  "price": 3800,
+  "desc": "Elegí tu preparación.",
+  "photo": "",
+  "tag": "",
+  "opts": [
+   {
+    "key": "cafe",
+    "label": "Elegí",
+    "multi": false,
+    "options": [
+     {
+      "name": "Café doble",
+      "price": 0
+     },
+     {
+      "name": "Café con leche",
+      "price": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "te",
+  "sec": "cafe",
+  "cat": "Para tomar",
+  "name": "Té / mate cocido",
+  "price": 3000,
+  "desc": "Infusión calentita.",
+  "photo": "",
+  "tag": "",
+  "opts": [
+   {
+    "key": "infusion",
+    "label": "Elegí",
+    "multi": false,
+    "options": [
+     {
+      "name": "Té",
+      "price": 0
+     },
+     {
+      "name": "Mate cocido",
+      "price": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "capuccino",
+  "sec": "cafe",
+  "cat": "Para tomar",
+  "name": "Capuccino",
+  "price": 5000,
+  "desc": "Capuccino cremoso.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "submarino",
+  "sec": "cafe",
+  "cat": "Para tomar",
+  "name": "Submarino",
+  "price": 5500,
+  "desc": "Chocolate en leche caliente.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "chocolatada",
+  "sec": "cafe",
+  "cat": "Para tomar",
+  "name": "Chocolatada",
+  "price": 5000,
+  "desc": "Leche chocolatada.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "licuado",
+  "sec": "cafe",
+  "cat": "Fríos y licuados",
+  "name": "Licuado de banana",
+  "price": 6500,
+  "desc": "Licuado de banana.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "exprimido",
+  "sec": "cafe",
+  "cat": "Fríos y licuados",
+  "name": "Exprimido de naranja 350 cc",
+  "price": 5000,
+  "desc": "Jugo de naranja recién exprimido.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "limon500",
+  "sec": "cafe",
+  "cat": "Fríos y licuados",
+  "name": "Limonada 500 cc",
+  "price": 4500,
+  "desc": "Limonada fresca.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "frozen",
+  "sec": "cafe",
+  "cat": "Fríos y licuados",
+  "name": "Limonada frozen",
+  "price": 5000,
+  "desc": "Con hielo, bien fresca.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "frozen-menta",
+  "sec": "cafe",
+  "cat": "Fríos y licuados",
+  "name": "Frozen de menta y jengibre",
+  "price": 5500,
+  "desc": "Limonada frozen con menta y jengibre.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "smoothie",
+  "sec": "cafe",
+  "cat": "Fríos y licuados",
+  "name": "Smoothie de frutas",
+  "price": 6000,
+  "desc": "Frutilla o frutos rojos.",
+  "photo": "",
+  "tag": "",
+  "opts": [
+   {
+    "key": "sabor",
+    "label": "Elegí el sabor",
+    "multi": false,
+    "options": [
+     {
+      "name": "Frutilla",
+      "price": 0
+     },
+     {
+      "name": "Frutos rojos",
+      "price": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "frappe",
+  "sec": "cafe",
+  "cat": "Fríos y licuados",
+  "name": "Frappé latte",
+  "price": 5500,
+  "desc": "Frappé de café con leche.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "frappe-moca",
+  "sec": "cafe",
+  "cat": "Fríos y licuados",
+  "name": "Frappé Moca",
+  "price": 6500,
+  "desc": "Frappé con sabor a chocolate.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "medialuna",
+  "sec": "cafe",
+  "cat": "Para comer",
+  "name": "Medialuna de manteca",
+  "price": 1700,
+  "desc": "Medialuna recién hecha.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "medialuna-jq",
+  "sec": "cafe",
+  "cat": "Para comer",
+  "name": "Medialuna de jamón y queso",
+  "price": 2700,
+  "desc": "Medialuna rellena.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "tostadas",
+  "sec": "cafe",
+  "cat": "Para comer",
+  "name": "Tostadas con mermelada y queso",
+  "price": 3800,
+  "desc": "Dos unidades con queso crema.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "tostado",
+  "sec": "cafe",
+  "cat": "Para comer",
+  "name": "Tostado de jamón y queso",
+  "price": 5000,
+  "desc": "En pan de molde.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "revuelto",
+  "sec": "cafe",
+  "cat": "Para comer",
+  "name": "Revuelto con panceta",
+  "price": 5500,
+  "desc": "Huevos revueltos con panceta.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "mini-choco-cafe",
+  "sec": "cafe",
+  "cat": "Tortas",
+  "name": "Mini chocotorta",
+  "price": 3500,
+  "desc": "Porción mini de chocotorta.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "choco-cafe",
+  "sec": "cafe",
+  "cat": "Tortas",
+  "name": "Chocotorta",
+  "price": 7000,
+  "desc": "Porción de chocotorta.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "tira-cafe",
+  "sec": "cafe",
+  "cat": "Tortas",
+  "name": "Tiramisú",
+  "price": 6500,
+  "desc": "Postre italiano.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "combo-1",
+  "sec": "cafe",
+  "cat": "Combos",
+  "name": "Jarrito + medialuna",
+  "price": 2999,
+  "desc": "Combo de desayuno o merienda.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "combo-2",
+  "sec": "cafe",
+  "cat": "Combos",
+  "name": "Café con leche + medialuna J&Q",
+  "price": 5900,
+  "desc": "Infusión con medialuna rellena.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "combo-3",
+  "sec": "cafe",
+  "cat": "Combos",
+  "name": "Café doble + 2 medialunas",
+  "price": 4999,
+  "desc": "Ideal para empezar el día.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "combo-4",
+  "sec": "cafe",
+  "cat": "Combos",
+  "name": "Café doble + torta",
+  "price": 7500,
+  "desc": "Café doble y porción de torta.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "combo-5",
+  "sec": "cafe",
+  "cat": "Combos",
+  "name": "Café doble + tostadas",
+  "price": 6000,
+  "desc": "Con mermelada y queso.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "combo-6",
+  "sec": "cafe",
+  "cat": "Combos",
+  "name": "Café + tostado",
+  "price": 7500,
+  "desc": "Combo de café con tostado.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "combo-7",
+  "sec": "cafe",
+  "cat": "Combos",
+  "name": "Café + huevos con panceta",
+  "price": 7800,
+  "desc": "Desayuno completo.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "merienda",
+  "sec": "cafe",
+  "cat": "Para compartir",
+  "name": "Merienda clásica para 2",
+  "price": 29900,
+  "desc": "2 infusiones, 2 jugos chicos, 2 mini chocotortas, 2 medialunas, tostadas y 2 tostados J&Q.",
+  "photo": "",
+  "tag": "",
+  "opts": [
+   {
+    "key": "infusion",
+    "label": "Elegí las infusiones",
+    "multi": false,
+    "options": [
+     {
+      "name": "2 cafés",
+      "price": 0
+     },
+     {
+      "name": "2 tés",
+      "price": 0
+     },
+     {
+      "name": "1 café y 1 té",
+      "price": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "brunch",
+  "sec": "cafe",
+  "cat": "Para compartir",
+  "name": "Brunch para 2 personas",
+  "price": 29000,
+  "desc": "2 infusiones, revuelto con panceta, 2 medialunas J&Q, torta a elección y limonada 500 cc.",
+  "photo": "",
+  "tag": "",
+  "opts": [
+   {
+    "key": "torta",
+    "label": "Elegí la torta",
+    "multi": false,
+    "options": [
+     {
+      "name": "Chocotorta",
+      "price": 0
+     },
+     {
+      "name": "Tiramisú",
+      "price": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "casa-nq250",
+  "sec": "casa",
+  "cat": "Pastas frescas",
+  "name": "Ñoquis · ¼ kg",
+  "price": 4250,
+  "desc": "Pastas frescas listas para cocinar en casa.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "casa-nq500",
+  "sec": "casa",
+  "cat": "Pastas frescas",
+  "name": "Ñoquis · ½ kg",
+  "price": 8500,
+  "desc": "Pastas frescas listas para cocinar en casa.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "casa-nq1000",
+  "sec": "casa",
+  "cat": "Pastas frescas",
+  "name": "Ñoquis · 1 kg",
+  "price": 17000,
+  "desc": "Pastas frescas listas para cocinar en casa.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "casa-fu250",
+  "sec": "casa",
+  "cat": "Pastas frescas",
+  "name": "Fusillis · ¼ kg",
+  "price": 4250,
+  "desc": "Pastas frescas listas para cocinar en casa.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "casa-fu500",
+  "sec": "casa",
+  "cat": "Pastas frescas",
+  "name": "Fusillis · ½ kg",
+  "price": 8500,
+  "desc": "Pastas frescas listas para cocinar en casa.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "casa-fu1000",
+  "sec": "casa",
+  "cat": "Pastas frescas",
+  "name": "Fusillis · 1 kg",
+  "price": 17000,
+  "desc": "Pastas frescas listas para cocinar en casa.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "casa-sp250",
+  "sec": "casa",
+  "cat": "Pastas frescas",
+  "name": "Spaghetti · ¼ kg",
+  "price": 4250,
+  "desc": "Pastas frescas listas para cocinar en casa.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "casa-sp500",
+  "sec": "casa",
+  "cat": "Pastas frescas",
+  "name": "Spaghetti · ½ kg",
+  "price": 8500,
+  "desc": "Pastas frescas listas para cocinar en casa.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "casa-sp1000",
+  "sec": "casa",
+  "cat": "Pastas frescas",
+  "name": "Spaghetti · 1 kg",
+  "price": 17000,
+  "desc": "Pastas frescas listas para cocinar en casa.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "casa-ravioles",
+  "sec": "casa",
+  "cat": "Ravioles",
+  "name": "Ravioles por plancha",
+  "price": 11000,
+  "desc": "Relleno de ricota o pollo y verdura.",
+  "photo": "",
+  "tag": "",
+  "opts": [
+   {
+    "key": "relleno",
+    "label": "Elegí el relleno",
+    "multi": false,
+    "options": [
+     {
+      "name": "Ricota",
+      "price": 0
+     },
+     {
+      "name": "Pollo y verdura",
+      "price": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "salsa-tuco",
+  "sec": "casa",
+  "cat": "Salsas",
+  "name": "Salsa tuco 340 g",
+  "price": 13000,
+  "desc": "Salsa casera para acompañar tus pastas.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "salsa-pesto",
+  "sec": "casa",
+  "cat": "Salsas",
+  "name": "Salsa pesto 200 g",
+  "price": 16000,
+  "desc": "Salsa pesto para pastas.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "salsa-bolo",
+  "sec": "casa",
+  "cat": "Salsas",
+  "name": "Salsa bolognesa 340 g",
+  "price": 16000,
+  "desc": "Salsa bolognesa.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "salsa-rosa",
+  "sec": "casa",
+  "cat": "Salsas",
+  "name": "Salsa rosa 340 g",
+  "price": 10000,
+  "desc": "Salsa rosa.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "salsa-blanca",
+  "sec": "casa",
+  "cat": "Salsas",
+  "name": "Salsa blanca 340 g",
+  "price": 9000,
+  "desc": "Salsa blanca.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ },
+ {
+  "id": "queso",
+  "sec": "casa",
+  "cat": "Extras",
+  "name": "Queso 150 g",
+  "price": 9500,
+  "desc": "Queso para tus pastas.",
+  "photo": "",
+  "tag": "",
+  "opts": []
+ }
 ];
 </script><script>window.MONTI_INLINE_IMAGES={};</script>
 <script>
@@ -1175,12 +2230,13 @@ window.MENU_CATALOG=[
 const $=(id)=>document.getElementById(id), money=(n)=>'$'+Math.round(Number(n)||0).toLocaleString('es-AR');
 const esc=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const storage={get(key,fall){try{return JSON.parse(localStorage.getItem(key))??fall}catch(e){return fall}},put(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch(e){}}};
-const data=Array.isArray(window.MENU_CATALOG)?window.MENU_CATALOG:[];
-const SEC_LABEL={resto:'Restaurante',cafe:'Cafetería',casa:'Para llevar'};
+const data=window.MENU_CATALOG.slice();
+const SEC_LABEL={resto:'Restaurante',cafe:'Cafetería',casa:'Monti en Casa'};
 const SLUG=(window.MENU_LOCAL_CONFIG?.slug||'tumenu-demo');
 const STORE='menu-demo-v9-'+SLUG;
 const legacy={}; // La demo genérica no importa consumos ni precios de otro restaurante.
 const saved=storage.get(STORE,null)??{pricing:legacy.pricing||{},sold:legacy.sold||{},stock:legacy.stock||{},cfg:legacy.cfg||window.MENU_LOCAL_CONFIG||{}};
+data.push(...(saved.additions||[]));
 let cart=saved.cart||[],orders=saved.orders||[],sold=saved.sold||{},pricing=saved.pricing||{},stock=saved.stock||{},productPhotos=saved.productPhotos||{},sessions=saved.sessions||{},sessionHistory=saved.sessionHistory||{},tableAccess=saved.tableAccess||{},cfg=saved.cfg||window.MENU_LOCAL_CONFIG||window.MENU_LOCAL_CONFIG||{};
 cfg={...(window.MENU_LOCAL_CONFIG||{}),...cfg};
 const genId=()=>globalThis.crypto?.randomUUID?.()||('id-'+Date.now()+'-'+Math.random().toString(36).slice(2));
@@ -1191,7 +2247,7 @@ let service='resto',category='Todos',search='',view='customer',adminTab='tables'
 let dashboardSample=false;
 let draftBrand={logoData:cfg.logoData||'',palette:cfg.palette||null,template:cfg.template||'clasica'};
 let mesa=(new URLSearchParams(location.search)).get('mesa')||'3';mesa=String(mesa).replace(/[^0-9A-Za-z\-]/g,'').slice(0,10)||'3';
-const persist=()=>{storage.put(STORE,{cart,orders,sold,pricing,stock,productPhotos,sessions,sessionHistory,tableAccess,cfg,at:Date.now()});try{window.dispatchEvent(new CustomEvent('monti-update'))}catch(e){}};
+const persist=()=>{storage.put(STORE,{additions:data.slice(window.MENU_CATALOG.length),cart,orders,sold,pricing,stock,productPhotos,sessions,sessionHistory,tableAccess,cfg,at:Date.now()});try{window.dispatchEvent(new CustomEvent('monti-update'))}catch(e){}};
 const isTableEnabled=(t)=>tableAccess[String(t)]===true;
 const tableCapacity=()=>Math.min(36,Math.max(1,Math.round(Number(cfg.tableCount)||6)));
 function setTableEnabled(t,enabled){t=String(t);if(!/^\d{1,3}$/.test(t)||Number(t)<1)return;tableAccess[t]=!!enabled;persist();drawTableAccess();if(view==='admin')drawAdmin();toast('Mesa '+t+(enabled?' habilitada para pedir':' deshabilitada para nuevos pedidos'));}
@@ -1249,7 +2305,7 @@ function syncBrandIcons(uploaded, palette){
      const ctx=c.getContext('2d');ctx.fillStyle=palette.soft||'#ffffff';ctx.fillRect(0,0,192,192);
      const scale=Math.min(144/picture.naturalWidth,144/picture.naturalHeight);
      const w=picture.naturalWidth*scale,h=picture.naturalHeight*scale;
-     ctx.drawImage(picture,(192-w)/2,(192-h)/2,w,h);
+     ctx.drawImage(picture,(180-w)/2,(180-h)/2,w,h);
      const png=c.toDataURL('image/png');
      if(tab){tab.type='image/png';tab.href=png}
      if(touch)touch.href=png;
@@ -1272,7 +2328,7 @@ function theme(){
  $('hero-eyebrow').textContent=cfg.heroEyebrow||'DESCUBRÍ · ELEGÍ · DISFRUTÁ';
  $('hero-heading').textContent=cfg.heroTitle||'Todo lo que te gusta,\na un toque.';
  $('hero-intro').textContent=cfg.heroDescription||'Explorá la carta, descubrí tus favoritos y hacé tu pedido de forma fácil y rápida.';
- $('catalog-note').textContent='Catálogo ficticio de demostración. Productos y precios ilustrativos: no corresponden a ningún comercio real.';
+ $('catalog-note').textContent='Carta de prueba · Consultá disponibilidad y precios con el local.';
  document.title=(cfg.logoData?cfg.name:'Tu Menú')+' · Menú interactivo';syncBrandIcons(cfg.logoData,p);$('footer-local').textContent=cfg.name+' · Demostración independiente. No es una carta oficial ni procesa pedidos o pagos reales.';
 }
 function suggestedPaletteFromLogo(img){
@@ -1338,7 +2394,7 @@ function placeholderIllustration(p){
  return `<svg class="dish-placeholder-art" viewBox="0 0 96 96" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">${art[type]}</svg>`;
 }
 function pic(p){
- const fallback=`<span class="dish-no-photo" aria-label="Imagen ilustrativa de muestra">${placeholderIllustration(p)}<small class="dish-placeholder-caption">TU MENÚ</small></span>`;
+ const fallback=`<span class="dish-no-photo" aria-label="Imagen ilustrativa de muestra">${placeholderIllustration(p)}<small class="dish-placeholder-caption">${esc(cfg.name.toUpperCase())}</small></span>`;
  const url=typeof productPhotos[p.id]==='string'&&productPhotos[p.id].startsWith('data:image/')?productPhotos[p.id]:'';
  return `<div class="dishpic ${url?'is-loading':'no-photo'}">${url?`<img loading="lazy" src="${esc(url)}" alt="Fotografía de ${esc(p.name)}" onload="this.parentNode.classList.remove('is-loading');this.parentNode.classList.add('has-photo')" onerror="this.parentNode.classList.remove('is-loading');this.remove()">`:''}${fallback}</div>`;
 }
@@ -1396,7 +2452,7 @@ function dashboardData(){
 }
 function drawDashboard(){
  const sample=dashboardSample,real=dashboardData(),d=sample?{count:18,active:4,paid:286300,average:40900,sectors:{resto:162000,cafe:86500,casa:37800},top:[['Hamburguesa de la casa',9],['Cappuccino',8],['Brownie con helado',6],['Limonada clásica',5]],recent:[],paidCount:7}:real;
- const names={resto:'Restaurante',cafe:'Cafetería',casa:'Para llevar'},colors=['var(--accent)','#789b88','#d7b28b'];
+ const names={resto:'Restaurante',cafe:'Cafetería',casa:'Monti en Casa'},colors=['var(--accent)','#789b88','#d7b28b'];
  const vals=Object.values(d.sectors),grand=vals.reduce((a,b)=>a+b,0);let cum=0;let stops=vals.map((v,i)=>{let from=cum;cum+=grand?v/grand*100:0;return `${colors[i]} ${from.toFixed(2)}% ${cum.toFixed(2)}%`});
  const gradient=grand?`conic-gradient(${stops.join(',')})`:'conic-gradient(#e9e2da 0 100%)';
  let recent=sample?[{number:'018',table:'03',status:'entregado',amount:28500,created:new Date().toISOString()},{number:'017',table:'05',status:'preparando',amount:19400,created:new Date().toISOString()},{number:'016',table:'02',status:'listo',amount:22500,created:new Date().toISOString()}]:d.recent;
@@ -1455,7 +2511,7 @@ function kitchenPrint(orderId){
  const width=kitchenPaperWidth(),win=window.open('','_blank','width=410,height=700');
  if(!win){toast('Habilitá las ventanas emergentes para imprimir');return}
  const paper=kitchenTicketBody(o);
- const doc='<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Comanda '+esc(o.number)+'</title><style>@page{size:'+width+'mm auto;margin:2mm}*{box-sizing:border-box}body{margin:0;padding:8px;font:12px/1.35 monospace;width:'+width+'mm;max-width:100%;color:#000;background:white}.kitchen-strong{font-size:17px;text-align:center;font-weight:bold}.kitchen-center{text-align:center}.kitchen-row{display:flex;justify-content:space-between;gap:6px}.kitchen-rule{border-top:1px dashed #333;margin:9px 0}.kitchen-item{padding:5px 0}.kitchen-item b{font-size:13px}.kitchen-item small{font-size:11px;display:block;margin-left:12px}.kitchen-note{border:1px solid #000;padding:7px;font-weight:bold;margin:9px 0}.manual-print{margin:12px 0;padding:12px;cursor:pointer}@media print{.manual-print{display:none}}<\/style></head><body>'+paper+'<button class="manual-print" onclick="window.print()">Imprimir comanda</button><script>window.addEventListener("load",()=>setTimeout(()=>window.print(),250));<\/script></body></html>';
+ const doc='<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Comanda '+esc(o.number)+'</title><style>@page{size:'+width+'mm auto;margin:2mm}*{box-sizing:border-box}body{margin:0;padding:8px;font:12px/1.35 monospace;width:'+width+'mm;max-width:100%;color:#000;background:white}.kitchen-strong{font-size:17px;text-align:center;font-weight:bold}.kitchen-center{text-align:center}.kitchen-row{display:flex;justify-content:space-between;gap:6px}.kitchen-rule{border-top:1px dashed #333;margin:9px 0}.kitchen-item{padding:5px 0}.kitchen-item b{font-size:13px}.kitchen-item small{font-size:11px;display:block;margin-left:12px}.kitchen-note{border:1px solid #000;padding:7px;font-weight:bold;margin:9px 0}.manual-print{margin:12px 0;padding:12px;cursor:pointer}@media print{.manual-print{display:none}}<\/style><style>@media(max-width:380px){.service-tabs button{min-width:0;white-space:normal;padding:9px 4px}}.pdfrow{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid #ddd}.pdfrow section{display:grid;grid-template-columns:minmax(0,1fr) minmax(95px,30%);gap:8px}.pdfrow input,.pdfrow select,#pdf-file{width:100%;min-width:0;font-size:16px;border:1px solid #dccfc2;border-radius:9px;padding:8px;background:white;color:var(--ink)}.pdfrow input[type=checkbox]{height:19px;accent-color:var(--accent)}.pdfrow small,.pdfrow section input[name=title]{grid-column:1/-1}.pdfbar{position:sticky;bottom:0;background:white;padding:10px 0}.pdfrow small{overflow-wrap:anywhere}</style></head><body>'+paper+'<button class="manual-print" onclick="window.print()">Imprimir comanda</button><script>window.addEventListener("load",()=>setTimeout(()=>window.print(),250));<\/script></body></html>';
  win.document.open();win.document.write(doc);win.document.close();
 }
 function tableCardsHTML(){const nums=roomTableNumbers();return `<div class="admin-card table-v6-shell"><div class="table-v6-title"><div><span class="eyebrow">CONTROL DE MESAS</span><h3>Mesas del local</h3><p>El cliente siempre puede ver la carta. Habilitá su mesa para activar el carrito; al cerrar la cuenta se bloquea automáticamente. Los pedidos y sus estados permanecen en la tarjeta.</p></div><div class="table-v6-count"><label for="table-v6-count-input">Cantidad de mesas</label><div><input type="number" id="table-v6-count-input" min="1" max="36" value="${tableCapacity()}" aria-label="Cantidad de mesas a mostrar"><button class="secondary" id="table-v6-count-save">Aplicar</button></div></div></div><div class="table-v6-legend"><span><i class="table-v6-legenddot locked"></i>Deshabilitada</span><span><i class="table-v6-legenddot unlocked"></i>Habilitada</span><span><i class="table-v6-legenddot waiting"></i>Cuenta solicitada</span></div><div class="table-v6-grid">${nums.map(tableCardHTML).join('')}</div><div class="kitchen-config"><label>Ancho de ticketera<select id="kitchen-paper-width"><option value="80" ${cfg.kitchenPaperWidth==='58'?'':'selected'}>80 mm</option><option value="58" ${cfg.kitchenPaperWidth==='58'?'selected':''}>58 mm</option></select></label><button class="secondary" data-print-demo="1">Imprimir ticket de ejemplo</button></div><p class="kitchen-hint">Las comandas pueden imprimirse desde cada pedido. La impresión automática sin diálogo requiere una integración con la ticketera o un agente local; no está activa en esta demo.</p><p class="table-v6-disclaimer">Demo local: probá el panel y la carta en pestañas del mismo navegador. Antes de usarlo con clientes reales, la habilitación se debe validar desde un servidor seguro.</p></div><div class="admin-card"><h3>Últimas mesas cerradas</h3>${Object.values(sessions).filter(e=>e.closedAt).slice(-6).reverse().map(e=>`<div class="admin-row"><div><b>Mesa ${esc(e.table)}</b><p>Cierre registrado · ${new Date(e.closedAt).toLocaleString('es-AR')}</p></div><strong>${money(sessionTotal(e.id))}</strong></div>`).join('')||'<p class="field-note">Todavía no hay cierres registrados.</p>'}</div>`;}
@@ -1466,7 +2522,7 @@ function drawAdmin(){let active=activeSessions(),openOrders=orders.filter(o=>!or
  if(adminTab==='dashboard'){drawDashboard()}
  else if(adminTab==='tables'){$('admin-content').innerHTML=tableCardsHTML()}
  else if(adminTab==='orders'){$('admin-content').innerHTML=`<div class="admin-card"><h3>Pedidos automáticos</h3><p class="field-note">Cambiar el estado actualiza el seguimiento del cliente en la misma sesión del navegador. En producción se conectará a una base de datos compartida.</p>${orders.length?orders.map(o=>`<div class="admin-row"><div><b>#${esc(o.number)} · Mesa ${esc(o.table)}</b> <span class="pill ${o.status==='entregado'?'ok':''}">${esc(orderStatusText(o))}</span><p>${new Date(o.created).toLocaleString('es-AR',{dateStyle:'short',timeStyle:'short'})} · ${esc(o.name||'Sin nombre')}</p><p>${o.items.map(i=>esc(i.qty+' × '+i.name+(i.choices.length?' ('+i.choices.join(', ')+')':''))).join('<br>')}</p>${o.note?`<p><b>Nota:</b> ${esc(o.note)}</p>`:''}<button type="button" class="secondary ticket-action" data-print-order="${esc(o.id)}">Imprimir comanda</button><p><b>${money(o.amount)}</b> · ${ordersAreClosed(o)?'Mesa cerrada':'Cuenta abierta'}</p></div><div class="ad-buttons"><select aria-label="Estado del pedido" data-status="${o.id}" class="price-input admin-status" ${ordersAreClosed(o)?'disabled':''}>${orderSteps.map((st,k)=>`<option value="${st}" ${st===o.status?'selected':''}>${stepTitles[k]}</option>`).join('')}</select></div></div>`).join(''):'<div class="no-results">Todavía no hay pedidos. Volvé a la carta y simulá uno.</div>'}</div>`}
- else if(adminTab==='products'){$('admin-content').innerHTML=`<div class="admin-card"><h3>Productos, fotos y disponibilidad</h3><p class="field-note">Si un producto no tiene foto, se muestra la ilustración propia de Tu Menú. Podés cargar una fotografía real del negocio o quitarla cuando quieras. Los cambios de esta demo se guardan solo en este navegador.</p><div class="field"><input id="admin-search" placeholder="Buscar un producto" type="search" aria-label="Buscar en panel de productos"></div><div id="admin-products"></div></div>`;drawAdminProducts()}
+ else if(adminTab==='products'){$('admin-content').innerHTML=`<div class="admin-card"><h3>Productos, fotos y disponibilidad</h3><button class="primary" id="pdf-open">Importar carta PDF</button><p class="field-note">Si un producto no tiene foto, se muestra la ilustración propia de Tu Menú. Podés cargar una fotografía real del negocio o quitarla cuando quieras. Los cambios de esta demo se guardan solo en este navegador.</p><div class="field"><input id="admin-search" placeholder="Buscar un producto" type="search" aria-label="Buscar en panel de productos"></div><div id="admin-products"></div></div>`;drawAdminProducts()}
  else {$('admin-content').innerHTML=brandSettingsHTML()+`<div class="admin-card"><h3>Redes sociales y despedida</h3><div class="admin-form"><label>Instagram (URL)<input id="cfg-instagram" type="url" placeholder="https://instagram.com/..." value="${esc(cfg.instagram)}"></label><label>Facebook (URL)<input id="cfg-facebook" type="url" placeholder="https://facebook.com/..." value="${esc(cfg.facebook)}"></label><label>TikTok (URL)<input id="cfg-tiktok" type="url" placeholder="https://tiktok.com/@..." value="${esc(cfg.tiktok)}"></label><label>Google Reseñas<input id="cfg-google" type="url" placeholder="https://g.page/r/.../review" value="${esc(cfg.googleReview)}"></label><label>Mensaje de despedida<input id="cfg-farewell" maxlength="190" value="${esc(cfg.farewell)}"></label></div><p class="field-note">Los enlaces que no configures no aparecen en la despedida. Se guardan junto con el diseño al tocar «Aplicar diseño al menú».</p></div><div class="admin-card"><h3>Códigos QR por mesa</h3><p class="monti-subtitle">Cada QR abre la carta de la mesa correspondiente. El carrito se activa únicamente cuando el mostrador habilita esa mesa.</p><div class="monti-qrhelp"><b>QR físico:</b> requiere una URL pública accesible desde el celular. Para pedidos en tiempo real entre celulares y mostrador hará falta conectar un backend seguro; esta demo solo sincroniza pestañas del mismo navegador.</div><div class="monti-qrform"><label>URL pública del menú<input id="qr-base" type="url" placeholder="https://tu-local.com/" value="${location.protocol==='https:'&&!/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)?esc(location.origin+location.pathname):''}" autocomplete="url"></label><label>Mesa inicial<input id="qr-start" type="number" min="1" max="999" value="1"></label><label>Cantidad de mesas<input id="qr-amount" type="number" min="1" max="36" value="6"></label></div><div class="monti-qr-actions"><button class="primary" id="qr-generate">Generar códigos QR</button><button class="secondary" id="qr-print" disabled>Imprimir QR</button></div><div id="qr-message" aria-live="polite"></div><div id="qr-results" class="monti-qrgrid"></div></div><div class="admin-card"><h3>Pruebas de esta demo</h3><p class="field-note">Podés iniciar otra prueba sin abrir incógnito. Esto limpia pedidos, habilitaciones de mesas y carrito de este navegador; mantiene los ajustes del negocio.</p><button class="secondary" id="reset-demo-ask">Reiniciar pedidos y mesas de prueba</button></div>`;renderBrandPreview()}
 }
 function ordersAreClosed(o){return !!(findSession(o.sessionId)?.closedAt)}
@@ -1551,9 +2607,131 @@ let cards=[];for(let i=0;i<amount;i++){let n=start+i,url=new URL(base.href);url.
 root.innerHTML=cards.join('');$('monti-qr-sheet').innerHTML=cards.join('');print.disabled=false;
 let local=/^(localhost|127\.0\.0\.1)$/.test(base.hostname)||base.protocol!=='https:';message.innerHTML='<div class="monti-feedback">✓ '+amount+' código(s) generados. Cada QR lleva a su mesa.</div>'+(local?'<div class="monti-qrhelp">Atención: esa URL no parece una web pública con HTTPS. Comprobá que sea accesible desde otro celular antes de imprimir.</div>':'<p class="monti-subtitle">Probá escanear uno desde el celular antes de distribuirlo.</p>');}
 function downloadSvg(n){let base=publicMenuUrl();if(!base)return;let url=new URL(base.href);url.searchParams.set('mesa',String(n));let svg=makeQrSvg(url.toString());let blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='TuMenu_Mesa_'+n+'.svg';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);}
-function howItWorks(){showDialog('Tu menú, sin PDF',`<div class="monti-welcome"><p style="font-size:13px;color:var(--muted);line-height:1.65;margin:0">Así funciona la experiencia de una carta digital interactiva:</p><div class="monti-welcome-step"><span>1</span><div><b>Explorá la carta.</b><br>Elegí Restaurante, Cafetería o Para llevar.</div></div><div class="monti-welcome-step"><span>2</span><div><b>Personalizá tus platos.</b><br>Elegí tamaños, acompañamientos y agregados.</div></div><div class="monti-welcome-step"><span>3</span><div><b>Enviá tu pedido.</b><br>El pedido aparece automáticamente en mostrador.</div></div><div class="monti-welcome-step"><span>⌗</span><div><b>Un QR por mesa.</b><br>Podés prepararlos desde Vista negocio → Personalización.</div></div><p style="font-size:11px;color:#997568">Versión de demostración local, sin cobros ni pedidos reales.</p><button class="primary full" id="how-close">¡Entendido, quiero explorar! →</button></div>`)}
+function howItWorks(){showDialog('Tu menú, sin PDF',`<div class="monti-welcome"><p style="font-size:13px;color:var(--muted);line-height:1.65;margin:0">Así funciona la experiencia de una carta digital interactiva:</p><div class="monti-welcome-step"><span>1</span><div><b>Explorá la carta.</b><br>Elegí Restaurante, Cafetería o Monti en Casa.</div></div><div class="monti-welcome-step"><span>2</span><div><b>Personalizá tus platos.</b><br>Elegí tamaños, acompañamientos y agregados.</div></div><div class="monti-welcome-step"><span>3</span><div><b>Enviá tu pedido.</b><br>El pedido aparece automáticamente en mostrador.</div></div><div class="monti-welcome-step"><span>⌗</span><div><b>Un QR por mesa.</b><br>Podés prepararlos desde Vista negocio → Personalización.</div></div><p style="font-size:11px;color:#997568">Versión de demostración local, sin cobros ni pedidos reales.</p><button class="primary full" id="how-close">¡Entendido, quiero explorar! →</button></div>`)}
+
+// Las tres cartas verificadas tienen variantes y precios compartidos entre columnas.
+const knownMenus={"e5f149f76963f8b85b9cf746a2c091b1084ca27ab363fcffa05c92af25b926a1": "resto", "8f7be24ca047b13b14448829545bba536f5594fabead154bf7cff79f777d3925": "cafe", "90ae21eafbfabb21e6c50947ac1d9386682c3199889d64af0a535b0f338f2b27": "casa"};
+const menuKey=p=>p.sec+'|'+p.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+async function readMenu(file,sec){
+ if(file.size>15*1024*1024)throw Error('El PDF supera los 15 MB.');
+ const bytes=await file.arrayBuffer();
+ if(globalThis.crypto?.subtle){
+  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+  if(knownMenus[digest])return window.MENU_CATALOG.filter(p=>p.sec===knownMenus[digest]).map(p=>({...p,verified:true}));
+ }
+ const pdf=await import('./pdf.min.mjs');
+ pdf.GlobalWorkerOptions.workerSrc='./pdf.worker.min.mjs';
+ const task=pdf.getDocument({data:bytes,isEvalSupported:false,disableFontFace:true});
+ const result=[];
+ try{
+  const doc=await task.promise;
+  if(doc.numPages>40)throw Error('Dividí la carta en archivos de hasta 40 páginas.');
+  for(let i=1;i<=doc.numPages;i++){
+   const page=await doc.getPage(i),{items}=await page.getTextContent();
+   const lines=[];
+   for(const item of items.filter(t=>t.str?.trim()).sort((a,b)=>b.transform[5]-a.transform[5])){
+    const y=item.transform[5],x=item.transform[4];
+    if(!lines.length||Math.abs(lines.at(-1).y-y)>3)lines.push({y,parts:[]});
+    lines.at(-1).parts.push({x,text:item.str.trim(),width:item.width});
+   }
+   const headings=[];
+   for(const line of lines){
+    const groups=[];
+    for(const part of line.parts.sort((a,b)=>a.x-b.x)){
+     const last=groups.at(-1);
+     if(!last||(part.x-last.end>32&&!/^\$?\s*\d/.test(part.text)))groups.push({...part,end:part.x+part.width});
+     else {last.text+=' '+part.text;last.end=part.x+part.width}
+    }
+    for(const {text,x} of groups){
+     const matches=[...text.matchAll(/(?:ARS\s*)?(\$\s*)?(\d{1,3}(?:\.\d{3})+|\d+)(?:,00)?(?=\s|$)/gi)].filter(m=>m[1]||m[2].length>=3&&m.index+m[0].length===text.length);
+     if(!matches.length){
+      if(text.length<=48&&/\p{L}/u.test(text)&&!/[\d$]/.test(text)&&(text===text.toUpperCase()||text.endsWith(':')||/^(entradas|pastas|bebidas|postres|cafetería|pizzas|ensaladas|principales)$/i.test(text)))headings.unshift({x,cat:text.replace(/:$/,'')});
+      continue;
+     }
+     let start=0;
+     for(const m of matches){
+      const name=text.slice(start,m.index).replace(/[.·…\s:–-]+$/,'').trim();
+      start=m.index+m[0].length;
+      if(!name||!/[\p{L}]/u.test(name))continue;
+      result.push({name,price:Number(m[2].replaceAll('.','')),sec,cat:headings.find(h=>Math.abs(h.x-x)<90)?.cat||'Otros',page:i});
+      if(result.length>400)throw Error('Dividí la carta en archivos de hasta 400 productos.');
+     }
+    }
+   }
+   page.cleanup();
+  }
+ }finally{await task.destroy()}
+ return result;
+}
+function openPDF(){
+ showDialog('Importar carta PDF',`<p>Elegí un PDF con texto y precios en pesos. Las tres cartas originales de Monti se reconocen automáticamente.</p>
+ <div class="field"><label>Sección para otras cartas<select id="pdf-sec">${Object.entries(SEC_LABEL).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label></div>
+ <input id="pdf-file" type="file" accept=".pdf,application/pdf" multiple>
+ <p class="field-note">Se procesa en este dispositivo. Revisá los importes, sobre todo si hay varias columnas. No se eliminan productos. Los cambios quedan en este navegador.</p>
+ <p role="status" id="pdf-msg"></p><div id="pdf-list"></div><div class="pdfbar" hidden id="pdf-bar"><p role="status" id="pdf-count"></p><button class="primary full" id="pdf-apply">Confirmar selección</button></div>`,true);
+ const input=$('pdf-file'),list=$('pdf-list'),msg=$('pdf-msg'),bar=$('pdf-bar'),apply=$('pdf-apply'),count=$('pdf-count');
+ input.onchange=async()=>{
+  list.replaceChildren();bar.hidden=true;
+  if(!input.files.length)return;
+  if(input.files.length>5){msg.textContent='Elegí hasta cinco PDF por vez.';return}
+  input.disabled=true;msg.textContent='Leyendo la carta…';
+  const rows=[],warnings=[],sec=$('pdf-sec').value;
+  for(const file of input.files){
+   try{
+    const found=await readMenu(file,sec);
+    if(!found.length)warnings.push(file.name+' · Sin productos reconocibles. Usá un PDF con texto seleccionable, nombre y precio en la misma línea.');
+    found.forEach(p=>rows.push({...p,file:file.name}));
+   }catch(e){warnings.push(file.name+' · '+(/^(Dividí|El PDF)/.test(e.message)?e.message:'No se pudo leer. Revisá que sea un PDF sin contraseña.'))}
+  }
+  input.disabled=false;
+  msg.textContent=rows.length+' productos detectados. '+warnings.join(' ');
+  if(!rows.length)return;
+  const existing=new Map(data.map(p=>[menuKey(p),p]));
+  list.innerHTML=rows.map(p=>`<div class="pdfrow"><input type="checkbox" aria-label="Incluir producto" ${existing.has(menuKey(p))?'':'checked'}><section>
+  <small>${esc(p.file)} · ${p.verified?'Carta verificada':'Pág. '+p.page}</small>
+  <input name="title" aria-label="Producto" maxlength="120" value="${esc(p.name)}">
+  <input name="category" aria-label="Categoría" maxlength="60" value="${esc(p.cat)}">
+  <input name="amount" aria-label="Precio en pesos" type="number" min="1" value="${p.price}">
+  <select aria-label="Sección">${Object.entries(SEC_LABEL).map(([k,v])=>`<option value="${k}" ${p.sec===k?'selected':''}>${v}</option>`).join('')}</select><small class="status"></small></section></div>`).join('');
+  bar.hidden=false;
+  function review(){
+   const seen=new Set(),changes=[];
+   let invalid=false;
+   Array.from(list.children).forEach((el,i)=>{
+    const [check,title,cat,price]=el.querySelectorAll('input');
+    const p={name:title.value.trim(),cat:cat.value.trim(),price:Number(price.value),sec:el.querySelector('select').value};
+    const k=menuKey(p),old=existing.get(k),status=el.querySelector('.status');
+    const error=!p.name||!p.cat||!Number.isSafeInteger(p.price)||p.price<1||p.price>99999999?'Revisá los datos':seen.has(k)?'Repetido en la selección':'';
+    status.textContent=error||(old?(getPrice(old)===p.price?'Ya está en la carta':'Solo actualizar precio · actual '+money(getPrice(old))):'Nuevo producto');
+    if(!check.checked)return;
+    if(error){invalid=true;return}
+    seen.add(k);
+    if(!old||getPrice(old)!==p.price)changes.push({p,old});
+   });
+   const n=changes.filter(c=>!c.old).length;
+   count.textContent=invalid?'Corregí o desmarcá las filas con errores.':n+' nuevos · '+(changes.length-n)+' cambios de precio';
+   apply.disabled=invalid||!changes.length;
+   return changes;
+  }
+  list.oninput=review;review();
+  apply.onclick=()=>{
+   const changes=review();if(apply.disabled)return;
+   if(data.length!==existing.size||data.some(p=>existing.get(menuKey(p))!==p)){count.textContent='La carta cambió. Volvé a abrir el importador.';return}
+   const prev=pricing,len=data.length;
+   pricing={...pricing};
+   for(const {p,old} of changes){
+    if(old)pricing[old.id]=p.price;
+    else data.push({...p,id:'pdf-'+genId(),desc:'',photo:'',tag:'',opts:[]});
+   }
+   try{localStorage.setItem(STORE,JSON.stringify({...storage.get(STORE,{}),pricing,additions:data.slice(window.MENU_CATALOG.length)}))}
+   catch{data.length=len;pricing=prev;count.textContent='No hay espacio para guardar la carta.';return}
+   persist();closeDialog();drawFilters();drawProducts();drawCart();drawAdmin();toast('Carta actualizada · '+changes.length+' cambios');
+  };
+ };
+}
 
 function onClick(e){let t=e.target.closest('button');if(!t)return;
+if(t.id==='pdf-open'){openPDF();return}
 if(t.dataset.printOrder){kitchenPreview(t.dataset.printOrder);return}
 if(t.dataset.doKitchenPrint){kitchenPrint(t.dataset.doKitchenPrint);return}
 if(t.dataset.printDemo){kitchenDemoPreview();return}
@@ -1646,7 +2824,7 @@ if(t.dataset.stock){sold[t.dataset.stock]=!t.checked;persist();drawAdminProducts
 if(t.dataset.price){let p=getP(t.dataset.price);if(!p)return;pricing[p.id]=Math.max(0,Number(t.value)||0);repriceCart();persist();drawProducts();drawCart();toast('Precio actualizado');return}
 if(t.dataset.units){stock[t.dataset.units]=t.value.trim()===''?null:Math.max(0,Math.round(Number(t.value)||0));persist();drawProducts();drawAdminProducts();toast('Stock actualizado');return}
 });
-window.addEventListener('storage',e=>{if(e.key===STORE+'-seen'){seenFarewells=storage.get(STORE+'-seen',{});drawCustomerTracker();return}if(e.key===STORE){let v=storage.get(STORE,{});cart=v.cart||[];orders=v.orders||[];sold=v.sold||{};pricing=v.pricing||{};stock=v.stock||{};productPhotos=v.productPhotos||{};sessions=v.sessions||{};sessionHistory=v.sessionHistory||{};tableAccess=v.tableAccess||{};cfg={...cfg,...(v.cfg||{})};theme();drawProducts();drawCart();drawCustomerTracker();if(view==='admin')drawAdmin();checkFarewell()}});
+window.addEventListener('storage',e=>{if(e.key===STORE+'-seen'){seenFarewells=storage.get(STORE+'-seen',{});drawCustomerTracker();return}if(e.key===STORE){let v=storage.get(STORE,{});data.splice(window.MENU_CATALOG.length,Infinity,...(v.additions||[]));drawFilters();cart=v.cart||[];orders=v.orders||[];sold=v.sold||{};pricing=v.pricing||{};stock=v.stock||{};productPhotos=v.productPhotos||{};sessions=v.sessions||{};sessionHistory=v.sessionHistory||{};tableAccess=v.tableAccess||{};cfg={...cfg,...(v.cfg||{})};theme();drawProducts();drawCart();drawCustomerTracker();if(view==='admin')drawAdmin();checkFarewell()}});
 $('table-badge').textContent='Mesa '+mesa;$('side-table').textContent='Mesa '+mesa;theme();drawFilters();drawTableAccess();drawProducts();drawCart();drawCustomerTracker();setTimeout(checkFarewell,2000);
 })();
 </script>
