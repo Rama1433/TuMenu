@@ -2,7 +2,7 @@
 <html lang="es-AR">
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<meta name="theme-color" content="#005253"/>
+<meta name="theme-color" content="#dc3130"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="Monti"/>
@@ -13,7 +13,7 @@
 <link id="app-manifest" rel="manifest" href="manifest.webmanifest"/>
 <meta name="application-name" content="Monti"/>
 <style>
-:root{--bg:#f8f5f0;--paper:#fffcf8;--ink:#33241d;--muted:#806f64;--line:#e9dfd5;--accent:#b84435;--accent-dark:#7b2f25;--soft:#f6e8dd;--alt:#f2e8dd;--green:#4d7961;--shadow:0 12px 40px rgba(76,47,32,.075)}
+:root{--bg:#f8f5f0;--paper:#fffcf8;--ink:#392828;--muted:#806f64;--line:#e9dfd5;--accent:#c52c2b;--accent-dark:#7b2f25;--soft:#fbe9e9;--alt:#f2e8dd;--green:#4d7961;--shadow:0 12px 40px rgba(76,47,32,.075)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;-webkit-tap-highlight-color:transparent}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.48}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #db8b72;outline-offset:2px}img{max-width:100%}svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}a{color:inherit}small{color:var(--muted)}.hidden,[hidden]{display:none!important}
 .topline{height:7px;background:repeating-linear-gradient(90deg,#cb5c50 0 24px,#f3d5c9 24px 48px)}.mast{background:#fffcf8e8;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}.mast-in{max-width:1336px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 24px}.brand{display:flex;align-items:center;gap:10px;min-width:0}.brand img{height:58px;width:158px;object-fit:contain;object-position:left center}.brand-text{display:none}.mast-controls{display:flex;align-items:center;gap:8px}.badge-lite{border:1px solid #ebd9cb;padding:8px 12px;border-radius:30px;color:#7d6054;background:#fff8f1;font-size:12px;font-weight:750;white-space:nowrap}.ghost-btn,.icon-btn{border:1px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 13px;border-radius:12px;font-size:12px;font-weight:750;color:#61483b}.icon-btn{height:41px;width:41px;padding:0;position:relative}.icon-btn svg{width:18px}.cart-n{position:absolute;top:-6px;right:-5px;background:var(--accent);border-radius:30px;color:white;min-width:17px;height:17px;line-height:17px;font-size:10px;padding:0 3px}.demo-ribbon{max-width:1336px;margin:auto;padding:5px 24px 8px;color:#9b7965;font-size:11px;display:flex;gap:6px;align-items:center}.demo-ribbon strong{font-weight:800;color:#a55545}
 .wrap{max-width:1336px;margin:auto;padding:26px 24px 90px}.hero{position:relative;min-height:238px;background:#e9d9ca;border-radius:23px;overflow:hidden;display:flex;justify-content:space-between;box-shadow:var(--shadow);isolation:isolate}.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 73% 25%,#ffeeda70,transparent 60%),repeating-linear-gradient(0deg,transparent 0px,transparent 42px,#ffffff21 44px);z-index:-1}.hero-copy{padding:35px 45px;max-width:60%;position:relative;z-index:2}.eyebrow{font-size:11px;letter-spacing:.18em;color:#9a5845;text-transform:uppercase;font-weight:850}.hero h1{font-size:clamp(34px,3.8vw,60px);letter-spacing:-.06em;line-height:1.03;margin:14px 0 12px;font-family:Georgia,serif;font-weight:650}.hero p{color:#785f51;margin:0;line-height:1.65;font-size:14px;max-width:410px}.hero-photos{width:45%;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.hero-photos::before{content:"";position:absolute;border-radius:50%;border:1px solid #fff8e9a8;width:330px;height:330px}.hero-photos::after{content:"";position:absolute;border-radius:50%;border:1px solid #fff8e9a8;width:240px;height:240px}.hero-photo{width:178px;height:178px;border-radius:50%;position:absolute;object-fit:cover;border:7px solid #fff9ef;box-shadow:0 12px 20px #825b4329}.hero-photo.one{left:12%;top:24%}.hero-photo.two{left:49%;top:2%;width:155px;height:155px}.hero-photo.three{left:54%;top:58%;width:136px;height:136px}.hero-spark{position:absolute;color:#bd7552;font-size:33px;z-index:3}.hero-spark.s1{top:12%;left:10%}.hero-spark.s2{top:70%;left:47%}
@@ -119,7 +119,7 @@ body>*:not(#monti-qr-sheet){display:none!important}
 /* Monti V3 — minimalismo, entradas animadas y seguimiento */
 .monti-splash{position:fixed;inset:0;z-index:999;background:#fbf6f0;display:grid;place-items:center;pointer-events:none;animation:v3-out .7s 1.08s both}
 .splash-card{display:flex;flex-direction:column;align-items:center;gap:15px;animation:v3-intro .7s both}
-.splash-card img{width:min(55vw,250px);height:auto;max-height:120px;object-fit:contain}.splash-card span{font-family:Georgia,serif;font-style:italic;color:#926b53;font-size:16px}.splash-line{width:100px;height:2px;background:#b84435;border-radius:2px;animation:v3-line 1s ease both}
+.splash-card img{width:min(55vw,250px);height:auto;max-height:120px;object-fit:contain}.splash-card span{font-family:Georgia,serif;font-style:italic;color:#926b53;font-size:16px}.splash-line{width:100px;height:2px;background:#c52c2b;border-radius:2px;animation:v3-line 1s ease both}
 @keyframes v3-intro{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
 @keyframes v3-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes v3-out{to{opacity:0;visibility:hidden;transform:translateY(-100%)}}
@@ -258,7 +258,7 @@ html[data-theme="ocean"] .hero{background:#d5e8ea}html[data-theme="ocean"] .topl
 
 /* V5: reutilización del diseño por local y resumen operativo liviano */
 :root[data-theme="custom"] .hero{background:var(--soft)}
-:root[data-theme="custom"] .topline{background:repeating-linear-gradient(90deg,var(--accent) 0 24px,var(--soft) 24px 48px)}
+:root[data-theme="custom"] .topline{background:repeating-linear-gradient(90deg,var(--monti-red) 0 24px,var(--soft) 24px 48px)}
 :root[data-theme="custom"] .badge-lite{background:var(--soft);color:var(--ink);border-color:var(--soft)}
 :root[data-theme="custom"] .item-tag.hot{background:var(--soft);color:var(--accent)}
 
@@ -278,17 +278,10 @@ html[data-theme="ocean"] .hero{background:#d5e8ea}html[data-theme="ocean"] .topl
 [data-template="minimal"] .service-tabs button.active,[data-template="minimal"] .chips button.active{border-radius:5px}
 .identity-card{overflow:hidden}.identity-title{display:flex;justify-content:space-between;align-items:start;gap:14px}.identity-title h3{font-size:25px;font-family:Georgia,serif;margin:6px 0 4px}.identity-title .eyebrow{color:var(--accent)}.identity-title .pill{flex:none}
 .identity-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;margin:20px 0 24px;align-items:start}.identity-controls{min-width:0}
-.identity-filebox{display:flex;align-items:center;gap:12px;padding:15px;border:1px dashed #d4b9aa;background:#fbf5ef;border-radius:14px;flex-wrap:wrap}
-.identity-file-icon{width:43px;height:43px;display:grid;place-items:center;color:var(--accent);background:white;border-radius:12px;flex:none}.identity-filebox b{display:block;font-size:13px}.identity-filebox small{display:block;font-size:10px;margin-top:3px}.identity-filebox>div:nth-child(2){flex:1;min-width:125px}
-.identity-upload{padding:11px 14px;background:var(--ink);color:white;border-radius:10px;cursor:pointer;font-size:11px;font-weight:800;white-space:nowrap}
 .identity-general{margin:14px 0}.identity-general label{min-width:0}.identity-general input,.identity-general select{width:100%;min-width:0}
-.identity-colors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.identity-colors label{min-width:0;display:flex;gap:7px;align-items:center;padding:8px;background:#fff;border:1px solid var(--line);border-radius:10px;font-size:10px;font-weight:750}
-.identity-colors input[type="color"]{width:35px;height:34px;padding:2px;border:0;background:transparent;cursor:pointer;flex:none}
-.identity-helper{font-size:10px;line-height:1.6;color:var(--muted);margin-top:10px}
 .identity-preview-column{min-width:0}.identity-preview-label{display:flex;justify-content:space-between;gap:5px;align-items:center;margin-bottom:9px;font-size:12px}.identity-preview-label span,.identity-preview-footnote{color:var(--muted);font-size:10px}
 .identity-preview-footnote{display:block;line-height:1.4;margin-top:8px}
-.brand-preview{--preview-accent:#b84435;--preview-ink:#33241d;--preview-soft:#f6e8dd;border:7px solid #eee6df;border-radius:23px;overflow:hidden;box-shadow:0 13px 30px #46312222;background:#fff;min-height:345px}
+.brand-preview{--preview-accent:#c52c2b;--preview-ink:#392828;--preview-soft:#fbe9e9;border:7px solid #eee6df;border-radius:23px;overflow:hidden;box-shadow:0 13px 30px #46312222;background:#fff;min-height:345px}
 .brand-preview-top{height:57px;display:flex;align-items:center;padding:9px 12px;gap:9px;background:#fff}.brand-preview-top img{height:34px;width:67px;object-fit:contain;object-position:left center;flex:none}.brand-preview-top img[hidden]{display:none}.brand-preview-lines{flex:1;min-width:0}.brand-preview-lines b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--preview-ink);font-size:12px}.brand-preview-lines small{font-size:9px;color:#8e7f75}.brand-preview-menu{color:var(--preview-ink)}.brand-preview-menu svg{width:17px}
 .brand-preview-banner{margin:10px 12px;padding:17px 16px;min-height:112px;border-radius:12px;background:var(--preview-soft);color:var(--preview-ink);display:flex;flex-direction:column;align-items:flex-start;gap:7px;justify-content:center}
 .brand-preview-banner span{font-size:8px;letter-spacing:.13em;font-weight:850;color:var(--preview-accent)}.brand-preview-banner b{font-family:Georgia,serif;font-size:18px;line-height:1.05}.brand-preview-banner small{font-size:9px;line-height:1.4;color:#6e6460}
@@ -308,8 +301,8 @@ html[data-theme="ocean"] .hero{background:#d5e8ea}html[data-theme="ocean"] .topl
 .dashboard-recent{margin-top:14px}.dashboard-recent-row>div{flex:1}.dashboard-recent-row b{font-size:12px}.dashboard-recent-row span{display:block;font-size:10px;color:var(--muted);margin-top:4px}.dashboard-recent-row strong{font-size:13px}.dashboard-empty{font-size:11px;line-height:1.6;color:var(--muted);margin:10px 0 0}
 @keyframes donut-in{from{opacity:0;transform:scale(.9) rotate(-10deg)}to{opacity:1;transform:scale(1) rotate(0)}}
 @media(max-width:1050px){.identity-grid{grid-template-columns:minmax(0,1fr) 285px}.dashboard-pie-layout{gap:13px}.dashboard-pie{width:150px;height:150px}.dashboard-pie b{font-size:16px}}
-@media(max-width:760px){.identity-grid{grid-template-columns:1fr}.identity-preview-column{max-width:350px;margin:auto;width:100%}.identity-title h3{font-size:23px}.identity-title .pill{display:none}.dashboard-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-columns{grid-template-columns:1fr}.dashboard-pie{width:155px;height:155px}.dashboard-header h3{font-size:24px}.dashboard-kpi b{font-size:22px}.identity-filebox{padding:12px}.identity-save-actions button{flex:1}}
-@media(max-width:400px){.identity-colors{grid-template-columns:1fr}.identity-colors label{justify-content:flex-start}.template-choices{gap:6px}.template-choice{padding:7px}.template-choice.active{padding:6px}.template-choice>b{font-size:10px}.template-choice>small{font-size:9px}.dashboard-panel{padding:13px}.dashboard-pie{width:135px;height:135px}.dashboard-pie b{font-size:14px}.dashboard-legend>div{font-size:9px}.dashboard-header{align-items:start;flex-direction:column}.dashboard-header .secondary{width:100%}.dashboard-kpi{padding:13px 11px}.dashboard-kpi b{font-size:19px}}
+@media(max-width:760px){.identity-grid{grid-template-columns:1fr}.identity-preview-column{max-width:350px;margin:auto;width:100%}.identity-title h3{font-size:23px}.identity-title .pill{display:none}.dashboard-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-columns{grid-template-columns:1fr}.dashboard-pie{width:155px;height:155px}.dashboard-header h3{font-size:24px}.dashboard-kpi b{font-size:22px}.identity-save-actions button{flex:1}}
+@media(max-width:400px){.template-choices{gap:6px}.template-choice{padding:7px}.template-choice.active{padding:6px}.template-choice>b{font-size:10px}.template-choice>small{font-size:9px}.dashboard-panel{padding:13px}.dashboard-pie{width:135px;height:135px}.dashboard-pie b{font-size:14px}.dashboard-legend>div{font-size:9px}.dashboard-header{align-items:start;flex-direction:column}.dashboard-header .secondary{width:100%}.dashboard-kpi{padding:13px 11px}.dashboard-kpi b{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.dashboard-pie{animation:none}}
 
 
@@ -424,11 +417,11 @@ window.MENU_LOCAL_CONFIG={
   "slug": "monti",
   "name": "Monti",
   "subtitle": "Bar de pastas y café",
-  "theme": "terracotta",
+  "theme": "custom",
   "template": "clasica",
   "businessType": "restaurant",
   "logoData": "monti.png",
-  "palette": null,
+  "palette": {"accent":"#c52c2b","ink":"#392828","soft":"#fbe9e9","red":"#dc3130"},
   "heroEyebrow": "MONTI · BAR DE PASTAS Y CAFÉ",
   "heroTitle": "La buena pasta\nse disfruta.",
   "heroDescription": "Combiná tu pasta con la salsa que más te guste. También podés pedir algo de la cafetería o llevarte pastas frescas para cocinar en casa.",
@@ -2256,14 +2249,19 @@ const legacy={}; // La demo genérica no importa consumos ni precios de otro res
 const saved=storage.get(STORE,null)??{pricing:legacy.pricing||{},sold:legacy.sold||{},stock:legacy.stock||{},cfg:legacy.cfg||window.MENU_LOCAL_CONFIG||{}};
 data.push(...(saved.additions||[]));
 let cart=saved.cart||[],orders=saved.orders||[],sold=saved.sold||{},pricing=saved.pricing||{},stock=saved.stock||{},productPhotos=saved.productPhotos||{},sessions=saved.sessions||{},sessionHistory=saved.sessionHistory||{},tableAccess=saved.tableAccess||{},cfg=saved.cfg||window.MENU_LOCAL_CONFIG||window.MENU_LOCAL_CONFIG||{};
-cfg={...(window.MENU_LOCAL_CONFIG||{}),...cfg};
+// El logo y la paleta pertenecen al local, incluso si hay preferencias anteriores.
+function localSettings(values){
+ const base=window.MENU_LOCAL_CONFIG;
+ return {...base,...values,logoData:base.logoData,theme:base.theme,palette:base.palette};
+}
+cfg=localSettings(cfg);
 const genId=()=>globalThis.crypto?.randomUUID?.()||('id-'+Date.now()+'-'+Math.random().toString(36).slice(2));
 let clientId=storage.get(STORE+'-client',null);if(!clientId){clientId=genId();storage.put(STORE+'-client',clientId)}
 let seenFarewells=storage.get(STORE+'-seen',{});
 
 let service='resto',category='Todos',search='',view='customer',adminTab='tables',current=null,chosen={},quantity=1,lastOrder=null;
 let dashboardSample=false;
-let draftBrand={logoData:cfg.logoData||'',palette:cfg.palette||null,template:cfg.template||'clasica'};
+let draftTemplate=cfg.template||'clasica';
 let mesa=(new URLSearchParams(location.search)).get('mesa')||'3';mesa=String(mesa).replace(/[^0-9A-Za-z\-]/g,'').slice(0,10)||'3';
 const persist=()=>{storage.put(STORE,{additions:data.slice(window.MENU_CATALOG.length),cart,orders,sold,pricing,stock,productPhotos,sessions,sessionHistory,tableAccess,cfg,at:Date.now()});try{window.dispatchEvent(new CustomEvent('monti-update'))}catch(e){}};
 const isTableEnabled=(t)=>tableAccess[String(t)]===true;
@@ -2311,98 +2309,29 @@ function orderProgress(o){
 
 const total=()=>cart.reduce((n,i)=>n+i.qty*i.price,0);
 const itemCount=()=>cart.reduce((n,i)=>n+i.qty,0);
-const COLOR_PRESETS={terracotta:{accent:'#b84435',ink:'#33241d',soft:'#f6e8dd'},olive:{accent:'#5e7654',ink:'#2f3e2c',soft:'#e6eadf'},ocean:{accent:'#397d8a',ink:'#243c46',soft:'#e4eff0'}};
-function validHex(v,backup='#b84435'){return /^#[0-9a-f]{6}$/i.test(String(v||''))?v:backup}
-function rgb(hex){hex=validHex(hex);return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16))}
-function rgbHex(c){return '#'+c.map(v=>clampColor(v).toString(16).padStart(2,'0')).join('')}
-function clampColor(v){return Math.max(0,Math.min(255,Math.round(v)))}
-function mixColor(a,b,amount){const x=rgb(a),y=rgb(b);return rgbHex(x.map((v,i)=>v+(y[i]-v)*amount))}
-function paletteFor(themeName){return COLOR_PRESETS[themeName]||COLOR_PRESETS.terracotta}
-function activePalette(){return cfg.theme==='custom'?{accent:validHex(cfg.palette?.accent),ink:validHex(cfg.palette?.ink,'#302d2a'),soft:validHex(cfg.palette?.soft,'#f5ece5')}:paletteFor(cfg.theme)}
-
-let brandIconRevision=0;
-function syncBrandIcons(uploaded, palette){
- const revision=++brandIconRevision;
- const tab=document.getElementById('app-favicon'),touch=document.getElementById('app-touch-icon');
- const themeColor=document.querySelector('meta[name="theme-color"]');
- if(themeColor)themeColor.content=uploaded?(palette.soft||'#f6f0e9'):'#005253';
- if(!uploaded){
-   if(tab){tab.type='image/svg+xml';tab.href='branding/favicon.svg'}
-   if(touch)touch.href='branding/apple-touch-icon.png';
-   const appleName=document.querySelector('meta[name="apple-mobile-web-app-title"]');
-   if(appleName)appleName.content='Tu Menú';
-   return;
- }
- const picture=new Image();
- picture.onload=()=>{
-   if(revision!==brandIconRevision)return;
-   try{
-     const c=document.createElement('canvas');c.width=180;c.height=180;
-     const ctx=c.getContext('2d');ctx.fillStyle=palette.soft||'#ffffff';ctx.fillRect(0,0,192,192);
-     const scale=Math.min(144/picture.naturalWidth,144/picture.naturalHeight);
-     const w=picture.naturalWidth*scale,h=picture.naturalHeight*scale;
-     ctx.drawImage(picture,(180-w)/2,(180-h)/2,w,h);
-     const png=c.toDataURL('image/png');
-     if(tab){tab.type='image/png';tab.href=png}
-     if(touch)touch.href=png;
-     const appleName=document.querySelector('meta[name="apple-mobile-web-app-title"]');
-     if(appleName)appleName.content=(cfg.name||"Tu Menú").slice(0,30);
-   }catch(err){if(tab){tab.type='image/webp';tab.href=uploaded}}
- };
- picture.onerror=()=>{if(tab){tab.type='image/webp';tab.href=uploaded}};
- picture.src=uploaded;
-}
-
 function theme(){
- const p=activePalette(),root=document.documentElement;
- root.dataset.theme=cfg.theme;root.dataset.template=cfg.template||'clasica';
- root.style.setProperty('--accent',p.accent);root.style.setProperty('--ink',p.ink);root.style.setProperty('--soft',p.soft);root.style.setProperty('--accent-dark',mixColor(p.accent,'#11181a',.34));
- const hasLogo=true;
- $('logo').src=cfg.logoData||'branding/logo-horizontal.svg';$('logo').style.display=hasLogo?'block':'none';$('logo').alt=cfg.logoData?'Logo de '+cfg.name:'Tu Menú — Cartas digitales';
- document.querySelector('.brand-text').style.display=hasLogo?'none':'block';$('brand-name').textContent=cfg.name;$('brand-subtitle').textContent=cfg.subtitle;
- if($('splash-logo')){$('splash-logo').src=cfg.logoData||'branding/logo-horizontal.svg';$('splash-logo').hidden=!hasLogo;$('splash-name').hidden=hasLogo;$('splash-name').textContent=cfg.name}
+ const p=cfg.palette,root=document.documentElement;
+ root.style.setProperty('--monti-red',p.red);root.dataset.theme=cfg.theme;root.dataset.template=cfg.template||'clasica';
+ root.style.setProperty('--accent',p.accent);root.style.setProperty('--ink',p.ink);root.style.setProperty('--soft',p.soft);root.style.setProperty('--accent-dark','#932120');
+ $('logo').src=cfg.logoData;$('logo').alt='Logo de Monti';
+ document.querySelector('.brand-text').style.display='none';$('brand-name').textContent=cfg.name;$('brand-subtitle').textContent=cfg.subtitle;
+ $('splash-logo').src=cfg.logoData;$('splash-name').hidden=true;
  $('hero-eyebrow').textContent=cfg.heroEyebrow||'DESCUBRÍ · ELEGÍ · DISFRUTÁ';
  $('hero-heading').textContent=cfg.heroTitle||'Todo lo que te gusta,\na un toque.';
  $('hero-intro').textContent=cfg.heroDescription||'Explorá la carta, descubrí tus favoritos y hacé tu pedido de forma fácil y rápida.';
  $('catalog-note').textContent='Carta de prueba · Consultá disponibilidad y precios con el local.';
- document.title=(cfg.logoData?cfg.name:'Tu Menú')+' · Menú interactivo';syncBrandIcons(cfg.logoData,p);$('footer-local').textContent=cfg.name+' · Demostración independiente. No es una carta oficial ni procesa pedidos o pagos reales.';
-}
-function suggestedPaletteFromLogo(img){
- const cv=document.createElement('canvas');cv.width=100;cv.height=100;const ctx=cv.getContext('2d',{willReadFrequently:true});
- ctx.clearRect(0,0,100,100);let sc=Math.min(90/img.width,90/img.height);ctx.drawImage(img,(100-img.width*sc)/2,(100-img.height*sc)/2,img.width*sc,img.height*sc);
- const px=ctx.getImageData(0,0,100,100).data,hits=new Map();
- for(let i=0;i<px.length;i+=16){const a=px[i+3]/255;if(a<.5)continue;
- const rr=px[i],gg=px[i+1],bb=px[i+2],mx=Math.max(rr,gg,bb),mn=Math.min(rr,gg,bb),delta=mx-mn,lum=(rr*.2126+gg*.7152+bb*.0722);
- if(lum>232||lum<28||delta<24)continue;
- const k=[rr,gg,bb].map(x=>Math.min(255,Math.floor(x/24)*24+12));const key=k.join(',');hits.set(key,(hits.get(key)||0)+(1+Math.min(delta/130,1)));
- }
- let accent='#b84435';if(hits.size){const best=[...hits.entries()].sort((a,b)=>b[1]-a[1])[0][0].split(',').map(Number);accent=rgbHex(best)}
- let v=rgb(accent);for(let n=0;n<6;n++){let brightness=(v[0]*.2126+v[1]*.7152+v[2]*.0722)/255;if(brightness<=.56)break;v=v.map(x=>x*.84)}accent=rgbHex(v);
- return {accent,ink:mixColor(accent,'#1a2627',.77),soft:mixColor(accent,'#ffffff',.89)};
+ document.title=cfg.name+' · Menú interactivo';$('footer-local').textContent=cfg.name+' · Demostración independiente. No es una carta oficial ni procesa pedidos o pagos reales.';
 }
 function renderBrandPreview(){
  let preview=$('brand-preview');if(!preview)return;
- let p={...paletteFor('terracotta'),...draftBrand.palette};let name=$('cfg-name')?.value.trim()||'Tu local',sub=$('cfg-sub')?.value.trim()||'Menú digital';
- preview.style.setProperty('--preview-accent',validHex(p.accent));preview.style.setProperty('--preview-ink',validHex(p.ink,'#302d2a'));preview.style.setProperty('--preview-soft',validHex(p.soft,'#f5ece5'));preview.dataset.variant=draftBrand.template||'clasica';
- let pic=$('brand-preview-logo');if(draftBrand.logoData){pic.src=draftBrand.logoData;pic.hidden=false}else{pic.src='branding/logo-horizontal.svg';pic.hidden=false}
+ const p=cfg.palette,name=$('cfg-name')?.value.trim()||'Monti',sub=$('cfg-sub')?.value.trim()||'';
+ for(const key of ['accent','ink','soft'])preview.style.setProperty('--preview-'+key,p[key]);
+ preview.dataset.variant=draftTemplate;
  $('brand-preview-title').textContent=name;$('brand-preview-sub').textContent=sub;
  if($('brand-preview-eyebrow'))$('brand-preview-eyebrow').textContent=$('cfg-hero-eyebrow')?.value||'DESCUBRÍ · ELEGÍ · DISFRUTÁ';
  if($('brand-preview-headline'))$('brand-preview-headline').textContent=$('cfg-hero-title')?.value||'Todo lo que te gusta, a un toque.';
  if($('brand-preview-description'))$('brand-preview-description').textContent=$('cfg-hero-desc')?.value||'Explorá la carta y descubrí tus favoritos.';
- document.querySelectorAll('[data-brand-template]').forEach(b=>{b.classList.toggle('active',b.dataset.brandTemplate===draftBrand.template);b.setAttribute('aria-pressed',String(b.dataset.brandTemplate===draftBrand.template))});
-}
-function setDraftPalette(p){draftBrand.palette={accent:validHex(p.accent),ink:validHex(p.ink,'#302d2a'),soft:validHex(p.soft,'#f5ece5')};
- for(const k of ['accent','ink','soft']){let field=$('cfg-color-'+k);if(field)field.value=draftBrand.palette[k]}
- let select=$('cfg-theme');if(select)select.value='custom';renderBrandPreview();
-}
-async function processLogoFile(file){
- if(!file||!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('Usá un JPG, PNG o WebP.');
- if(file.size>5*1024*1024)throw Error('El archivo debe pesar menos de 5 MB.');
- const url=URL.createObjectURL(file);let im=new Image();try{im.src=url;await im.decode()}finally{URL.revokeObjectURL(url)}
- if(!im.naturalWidth||!im.naturalHeight)throw Error('No se pudo leer el logo.');
- const p=suggestedPaletteFromLogo(im);let c=document.createElement('canvas'),scale=Math.min(1,500/Math.max(im.naturalWidth,im.naturalHeight));c.width=Math.max(1,Math.round(im.naturalWidth*scale));c.height=Math.max(1,Math.round(im.naturalHeight*scale));c.getContext('2d').drawImage(im,0,0,c.width,c.height);
- const encoded=c.toDataURL('image/webp',.82);if(encoded.length>400000)throw Error('El logo es muy grande para esta demo. Probá uno más liviano.');
- draftBrand.logoData=encoded;const typ=$('cfg-business-type')?.value||'restaurant';draftBrand.template=typ==='cafe'?'calida':typ==='bar'?'minimal':'clasica';setDraftPalette(p);toast('Logo analizado: elegí una plantilla y guardá los cambios');
+ document.querySelectorAll('[data-brand-template]').forEach(b=>{b.classList.toggle('active',b.dataset.brandTemplate===draftTemplate);b.setAttribute('aria-pressed',String(b.dataset.brandTemplate===draftTemplate))});
 }
 function toast(t){let el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(el._timer);el._timer=setTimeout(()=>el.classList.remove('on'),2500)}
 function placeholderIllustration(p){
@@ -2500,17 +2429,15 @@ function drawDashboard(){
  </section>`;
 }
 function brandSettingsHTML(){
- const p={...paletteFor(cfg.theme),...(cfg.theme==='custom'?cfg.palette||{}:{})};
- draftBrand={logoData:cfg.logoData||'',palette:{...p},template:cfg.template||'clasica'};
- return `<div class="admin-card identity-card"><div class="identity-title"><div><span class="eyebrow">IDENTIDAD VISUAL AUTOMÁTICA</span><h3>Tu marca, tu menú</h3><p class="field-note">Subí el logo del local: la demo detecta sus colores y te propone una plantilla. Podés modificar todo antes de guardar.</p></div><span class="pill ok">Personalizable</span></div>
- <div class="identity-grid"><div class="identity-controls"><div class="identity-filebox"><div class="identity-file-icon"><svg><use href="#i-upload"/></svg></div><div><b>Subí el logo del negocio</b><small>JPG, PNG o WebP · Máximo 5 MB</small></div><label for="cfg-logo-file" class="identity-upload">Elegir imagen<input id="cfg-logo-file" type="file" accept="image/jpeg,image/png,image/webp" hidden></label></div>
- <div class="admin-form identity-general"><label>Nombre del local<input id="cfg-name" maxlength="40" value="${esc(cfg.name)}"></label><label>Tipo de negocio<select id="cfg-business-type"><option value="restaurant" ${(cfg.businessType||'restaurant')==='restaurant'?'selected':''}>Restaurante</option><option value="cafe" ${cfg.businessType==='cafe'?'selected':''}>Cafetería</option><option value="bar" ${cfg.businessType==='bar'?'selected':''}>Bar</option><option value="other" ${cfg.businessType==='other'?'selected':''}>Otro local</option></select></label><label>Subtítulo<input id="cfg-sub" maxlength="65" value="${esc(cfg.subtitle)}"></label><label>Paleta de referencia<select id="cfg-theme"><option value="terracotta" ${cfg.theme==='terracotta'?'selected':''}>Terracota</option><option value="olive" ${cfg.theme==='olive'?'selected':''}>Oliva</option><option value="ocean" ${cfg.theme==='ocean'?'selected':''}>Azul</option><option value="custom" ${cfg.theme==='custom'?'selected':''}>Colores personalizados</option></select></label></div>
+ draftTemplate=cfg.template||'clasica';
+ return `<div class="admin-card identity-card"><div class="identity-title"><div><span class="eyebrow">MONTI</span><h3>Presentación de la carta</h3><p class="field-note">Editá los textos y elegí cómo se ven en el menú.</p></div></div>
+ <div class="identity-grid"><div class="identity-controls">
+ <div class="admin-form identity-general"><label>Nombre del local<input id="cfg-name" maxlength="40" value="${esc(cfg.name)}"></label><label>Tipo de negocio<select id="cfg-business-type"><option value="restaurant" ${(cfg.businessType||'restaurant')==='restaurant'?'selected':''}>Restaurante</option><option value="cafe" ${cfg.businessType==='cafe'?'selected':''}>Cafetería</option><option value="bar" ${cfg.businessType==='bar'?'selected':''}>Bar</option><option value="other" ${cfg.businessType==='other'?'selected':''}>Otro local</option></select></label><label>Subtítulo<input id="cfg-sub" maxlength="65" value="${esc(cfg.subtitle)}"></label></div>
  <div class="admin-form identity-copy"><label>Frase superior<input id="cfg-hero-eyebrow" maxlength="65" value="${esc(cfg.heroEyebrow||'DESCUBRÍ · ELEGÍ · DISFRUTÁ')}"></label><label>Título principal<textarea id="cfg-hero-title" rows="2" maxlength="90">${esc(cfg.heroTitle||'Todo lo que te gusta,\n a un toque.')}</textarea></label><label>Descripción breve<textarea id="cfg-hero-desc" rows="3" maxlength="200">${esc(cfg.heroDescription||'Explorá la carta, descubrí tus favoritos y hacé tu pedido de forma fácil y rápida.')}</textarea></label></div>
- <div class="identity-colors"><label><input type="color" id="cfg-color-accent" value="${validHex(p.accent)}"><span>Color principal</span></label><label><input type="color" id="cfg-color-ink" value="${validHex(p.ink,'#33241d')}"><span>Textos</span></label><label><input type="color" id="cfg-color-soft" value="${validHex(p.soft,'#f6e8dd')}"><span>Fondo suave</span></label></div>
- <div class="identity-helper">Los colores se calculan en tu navegador, sin IA paga y sin subir el logo a ningún servidor. Podés corregirlos manualmente.</div></div>
- <div class="identity-preview-column"><div class="identity-preview-label"><b>Vista previa del menú</b><span>Antes de publicar</span></div><div class="brand-preview" id="brand-preview" data-variant="${esc(draftBrand.template)}"><div class="brand-preview-top"><img id="brand-preview-logo" alt="Logo del local" src="${cfg.logoData?esc(cfg.logoData):'branding/logo-horizontal.svg'}"><div class="brand-preview-lines"><b id="brand-preview-title">${esc(cfg.name)}</b><small id="brand-preview-sub">${esc(cfg.subtitle)}</small></div><i class="brand-preview-menu"><svg><use href="#i-bag"/></svg></i></div><div class="brand-preview-banner"><span id="brand-preview-eyebrow">${esc(cfg.heroEyebrow||'DESCUBRÍ · ELEGÍ · DISFRUTÁ')}</span><b id="brand-preview-headline">${esc(cfg.heroTitle||'Todo lo que te gusta, a un toque.')}</b><small id="brand-preview-description">${esc(cfg.heroDescription||'Explorá la carta y descubrí tus favoritos.')}</small></div><div class="brand-preview-card"><span class="brand-preview-dish"></span><div><b>Tu próxima elección</b><small>Preparado especialmente para vos</small><span class="brand-preview-price">$8.500</span></div><i>+</i></div><div class="brand-preview-card"><span class="brand-preview-dish alt"></span><div><b>Algo para acompañar</b><small>Descubrí más opciones</small><span class="brand-preview-price">$5.000</span></div><i>+</i></div></div><span class="identity-preview-footnote">Ejemplo de diseño con productos y precios ficticios. Reemplazalos por los de cada local.</span></div></div>
+ </div>
+ <div class="identity-preview-column"><div class="identity-preview-label"><b>Vista previa del menú</b><span>Antes de publicar</span></div><div class="brand-preview" id="brand-preview" data-variant="${esc(draftTemplate)}"><div class="brand-preview-top"><img id="brand-preview-logo" alt="Logo del local" src="${esc(cfg.logoData)}"><div class="brand-preview-lines"><b id="brand-preview-title">${esc(cfg.name)}</b><small id="brand-preview-sub">${esc(cfg.subtitle)}</small></div><i class="brand-preview-menu"><svg><use href="#i-bag"/></svg></i></div><div class="brand-preview-banner"><span id="brand-preview-eyebrow">${esc(cfg.heroEyebrow||'DESCUBRÍ · ELEGÍ · DISFRUTÁ')}</span><b id="brand-preview-headline">${esc(cfg.heroTitle||'Todo lo que te gusta, a un toque.')}</b><small id="brand-preview-description">${esc(cfg.heroDescription||'Explorá la carta y descubrí tus favoritos.')}</small></div><div class="brand-preview-card"><span class="brand-preview-dish"></span><div><b>Tu próxima elección</b><small>Preparado especialmente para vos</small><span class="brand-preview-price">$8.500</span></div><i>+</i></div><div class="brand-preview-card"><span class="brand-preview-dish alt"></span><div><b>Algo para acompañar</b><small>Descubrí más opciones</small><span class="brand-preview-price">$5.000</span></div><i>+</i></div></div><span class="identity-preview-footnote">Los productos de la vista previa son ilustrativos.</span></div></div>
  <div class="identity-templates"><div><b>Elegí una plantilla</b><small>Las tres usan la misma estructura de pedidos.</small></div><div class="template-choices"><button type="button" class="template-choice" data-brand-template="clasica"><span class="template-mock clasica"><i></i><em></em><small></small></span><b>Clásica</b><small>Equilibrada</small></button><button type="button" class="template-choice" data-brand-template="calida"><span class="template-mock calida"><i></i><em></em><small></small></span><b>Cálida</b><small>Más orgánica</small></button><button type="button" class="template-choice" data-brand-template="minimal"><span class="template-mock minimal"><i></i><em></em><small></small></span><b>Minimalista</b><small>Más limpia</small></button></div></div>
- <div class="identity-save-actions"><button class="primary" id="cfg-save">Aplicar diseño al menú</button><button class="secondary" id="cfg-retry">Probar otra plantilla</button><button class="secondary" id="cfg-logo-clear">Quitar logo cargado</button><button class="secondary" id="cfg-style-reset">Restaurar diseño Tu Menú</button></div></div>`;
+ <div class="identity-save-actions"><button class="secondary" id="cfg-retry">Probar otra plantilla</button></div></div>`;
 }
 function roomTableNumbers(){
  const list=new Set(Array.from({length:tableCapacity()},(_,i)=>String(i+1)));
@@ -2559,7 +2486,7 @@ function drawAdmin(){let active=activeSessions(),openOrders=orders.filter(o=>!or
  else if(adminTab==='tables'){$('admin-content').innerHTML=tableCardsHTML()}
  else if(adminTab==='orders'){$('admin-content').innerHTML=`<div class="admin-card"><h3>Pedidos automáticos</h3><p class="field-note">Cambiar el estado actualiza el seguimiento del cliente en la misma sesión del navegador. En producción se conectará a una base de datos compartida.</p>${orders.length?orders.map(o=>`<div class="admin-row"><div><b>#${esc(o.number)} · Mesa ${esc(o.table)}</b> <span class="pill ${!inKitchen(o)?'ok':''}">${esc(orderStatusText(o))}</span><p>${new Date(o.created).toLocaleString('es-AR',{dateStyle:'short',timeStyle:'short'})} · ${esc(o.name||'Sin nombre')}</p><p>${o.items.map(i=>esc(i.qty+' × '+i.name+(i.choices.length?' ('+i.choices.join(', ')+')':''))).join('<br>')}</p>${o.note?`<p><b>Nota:</b> ${esc(o.note)}</p>`:''}<button type="button" class="secondary ticket-action" data-print-order="${esc(o.id)}">Imprimir comanda</button><p><b>${money(o.amount)}</b> · ${ordersAreClosed(o)?'Mesa cerrada':'Cuenta abierta'}</p></div><div class="ad-buttons"><select aria-label="Estado del pedido" data-status="${o.id}" class="price-input admin-status" ${ordersAreClosed(o)?'disabled':''}>${orderSteps.map((st,k)=>`<option value="${st}" ${k===orderStep(o)?'selected':''}>${stepTitles[k]}</option>`).join('')}</select></div></div>`).join(''):'<div class="no-results">Todavía no hay pedidos. Volvé a la carta y simulá uno.</div>'}</div>`}
  else if(adminTab==='products'){$('admin-content').innerHTML=`<div class="admin-card"><h3>Productos, fotos y disponibilidad</h3><button class="primary" id="pdf-open">Importar carta PDF</button><p class="field-note">Si un producto no tiene foto, se muestra la ilustración propia de Tu Menú. Podés cargar una fotografía real del negocio o quitarla cuando quieras. Los cambios de esta demo se guardan solo en este navegador.</p><div class="field"><input id="admin-search" placeholder="Buscar un producto" type="search" aria-label="Buscar en panel de productos"></div><div id="admin-products"></div></div>`;drawAdminProducts()}
- else {$('admin-content').innerHTML=brandSettingsHTML()+`<div class="admin-card"><h3>Redes sociales y despedida</h3><div class="admin-form"><label>Instagram (URL)<input id="cfg-instagram" type="url" placeholder="https://instagram.com/..." value="${esc(cfg.instagram)}"></label><label>Facebook (URL)<input id="cfg-facebook" type="url" placeholder="https://facebook.com/..." value="${esc(cfg.facebook)}"></label><label>TikTok (URL)<input id="cfg-tiktok" type="url" placeholder="https://tiktok.com/@..." value="${esc(cfg.tiktok)}"></label><label>Google Reseñas<input id="cfg-google" type="url" placeholder="https://g.page/r/.../review" value="${esc(cfg.googleReview)}"></label><label>Mensaje de despedida<input id="cfg-farewell" maxlength="190" value="${esc(cfg.farewell)}"></label></div><p class="field-note">Los enlaces que no configures no aparecen en la despedida. Se guardan junto con el diseño al tocar «Aplicar diseño al menú».</p></div><div class="admin-card"><h3>Códigos QR por mesa</h3><p class="monti-subtitle">Cada QR abre la carta de la mesa correspondiente. El carrito se activa únicamente cuando el mostrador habilita esa mesa.</p><div class="monti-qrhelp"><b>QR físico:</b> requiere una URL pública accesible desde el celular. Para pedidos en tiempo real entre celulares y mostrador hará falta conectar un backend seguro; esta demo solo sincroniza pestañas del mismo navegador.</div><div class="monti-qrform"><label>URL pública del menú<input id="qr-base" type="url" placeholder="https://tu-local.com/" value="${location.protocol==='https:'&&!/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)?esc(location.origin+location.pathname):''}" autocomplete="url"></label><label>Mesa inicial<input id="qr-start" type="number" min="1" max="999" value="1"></label><label>Cantidad de mesas<input id="qr-amount" type="number" min="1" max="36" value="6"></label></div><div class="monti-qr-actions"><button class="primary" id="qr-generate">Generar códigos QR</button><button class="secondary" id="qr-print" disabled>Imprimir QR</button></div><div id="qr-message" aria-live="polite"></div><div id="qr-results" class="monti-qrgrid"></div></div><div class="admin-card"><h3>Pruebas de esta demo</h3><p class="field-note">Podés iniciar otra prueba sin abrir incógnito. Esto limpia pedidos, habilitaciones de mesas y carrito de este navegador; mantiene los ajustes del negocio.</p><button class="secondary" id="reset-demo-ask">Reiniciar pedidos y mesas de prueba</button></div>`;renderBrandPreview()}
+ else {$('admin-content').innerHTML=brandSettingsHTML()+`<div class="admin-card"><h3>Redes sociales y despedida</h3><div class="admin-form"><label>Instagram (URL)<input id="cfg-instagram" type="url" placeholder="https://instagram.com/..." value="${esc(cfg.instagram)}"></label><label>Facebook (URL)<input id="cfg-facebook" type="url" placeholder="https://facebook.com/..." value="${esc(cfg.facebook)}"></label><label>TikTok (URL)<input id="cfg-tiktok" type="url" placeholder="https://tiktok.com/@..." value="${esc(cfg.tiktok)}"></label><label>Google Reseñas<input id="cfg-google" type="url" placeholder="https://g.page/r/.../review" value="${esc(cfg.googleReview)}"></label><label>Mensaje de despedida<input id="cfg-farewell" maxlength="190" value="${esc(cfg.farewell)}"></label></div><p class="field-note">Los enlaces que no configures no aparecen en la despedida. Los cambios se guardan en este navegador.</p><div class="identity-save-actions"><button class="primary" id="cfg-save">Guardar cambios</button></div></div><div class="admin-card"><h3>Códigos QR por mesa</h3><p class="monti-subtitle">Cada QR abre la carta de la mesa correspondiente. El carrito se activa únicamente cuando el mostrador habilita esa mesa.</p><div class="monti-qrhelp"><b>QR físico:</b> requiere una URL pública accesible desde el celular. Para pedidos en tiempo real entre celulares y mostrador hará falta conectar un backend seguro; esta demo solo sincroniza pestañas del mismo navegador.</div><div class="monti-qrform"><label>URL pública del menú<input id="qr-base" type="url" placeholder="https://tu-local.com/" value="${location.protocol==='https:'&&!/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)?esc(location.origin+location.pathname):''}" autocomplete="url"></label><label>Mesa inicial<input id="qr-start" type="number" min="1" max="999" value="1"></label><label>Cantidad de mesas<input id="qr-amount" type="number" min="1" max="36" value="6"></label></div><div class="monti-qr-actions"><button class="primary" id="qr-generate">Generar códigos QR</button><button class="secondary" id="qr-print" disabled>Imprimir QR</button></div><div id="qr-message" aria-live="polite"></div><div id="qr-results" class="monti-qrgrid"></div></div><div class="admin-card"><h3>Pruebas de esta demo</h3><p class="field-note">Podés iniciar otra prueba sin abrir incógnito. Esto limpia pedidos, habilitaciones de mesas y carrito de este navegador; mantiene los ajustes del negocio.</p><button class="secondary" id="reset-demo-ask">Reiniciar pedidos y mesas de prueba</button></div>`;renderBrandPreview()}
 }
 function ordersAreClosed(o){return !!(findSession(o.sessionId)?.closedAt)}
 function drawCustomerTracker(){
@@ -2624,18 +2551,15 @@ function adminAction(t){
  if(t.dataset.photoClear){delete productPhotos[t.dataset.photoClear];persist();drawAdminProducts();drawProducts();toast('Foto quitada: se muestra la ilustración');return}
  if(t.id==='dashboard-toggle-sample'){dashboardSample=!dashboardSample;drawAdmin();return}
  if(t.id==='dashboard-go-orders'){adminTab='orders';drawAdmin();return}
- if(t.dataset.brandTemplate){draftBrand.template=t.dataset.brandTemplate;renderBrandPreview();return}
- if(t.id==='cfg-retry'){let choices=['clasica','calida','minimal'];draftBrand.template=choices[(choices.indexOf(draftBrand.template)+1)%choices.length];renderBrandPreview();toast('Probá otra plantilla antes de guardar');return}
- if(t.id==='cfg-logo-clear'){draftBrand.logoData='';renderBrandPreview();toast('Logo retirado de la vista previa. Guardá para aplicar.');return}
- if(t.id==='cfg-style-reset'){Object.assign(cfg,{name:'Tu Menú',subtitle:'Cartas digitales interactivas',theme:'terracotta',template:'clasica',businessType:'restaurant',logoData:'',palette:null,heroEyebrow:'DESCUBRÍ · ELEGÍ · DISFRUTÁ',heroTitle:'Todo lo que te gusta,\na un toque.',heroDescription:'Explorá la carta, descubrí tus favoritos y hacé tu pedido de forma fácil y rápida.'});theme();persist();drawAdmin();toast('Identidad inicial de Tu Menú restaurada, sin borrar pedidos');return}
+ if(t.dataset.brandTemplate){draftTemplate=t.dataset.brandTemplate;renderBrandPreview();return}
+ if(t.id==='cfg-retry'){let choices=['clasica','calida','minimal'];draftTemplate=choices[(choices.indexOf(draftTemplate)+1)%choices.length];renderBrandPreview();toast('Probá otra plantilla antes de guardar');return}
  if(t.id==='cfg-save'){
  let raw={instagram:$('cfg-instagram').value.trim(),facebook:$('cfg-facebook').value.trim(),tiktok:$('cfg-tiktok').value.trim(),googleReview:$('cfg-google').value.trim()};
  if(Object.values(raw).some(v=>v&&!safeUrl(v))){toast('Usá enlaces HTTPS válidos para las redes y Google');return}
- cfg.name=$('cfg-name').value.trim()||'Mi local';cfg.subtitle=$('cfg-sub').value.trim();cfg.businessType=$('cfg-business-type').value;
+ cfg.name=$('cfg-name').value.trim()||'Monti';cfg.subtitle=$('cfg-sub').value.trim();cfg.businessType=$('cfg-business-type').value;
  cfg.heroEyebrow=$('cfg-hero-eyebrow').value.trim()||'DESCUBRÍ · ELEGÍ · DISFRUTÁ';cfg.heroTitle=$('cfg-hero-title').value.trim()||'Todo lo que te gusta, a un toque.';cfg.heroDescription=$('cfg-hero-desc').value.trim()||'Explorá la carta, descubrí tus favoritos y hacé tu pedido de forma fácil y rápida.';
- cfg.theme=$('cfg-theme').value;cfg.palette={accent:validHex($('cfg-color-accent').value),ink:validHex($('cfg-color-ink').value,'#33241d'),soft:validHex($('cfg-color-soft').value,'#f6e8dd')};
- cfg.logoData=draftBrand.logoData;cfg.template=draftBrand.template;cfg.farewell=$('cfg-farewell').value.trim()||'¡Te esperamos pronto!';Object.assign(cfg,raw);
- theme();persist();drawAdmin();toast('Identidad visual guardada en esta demo');return;
+ cfg.template=draftTemplate;cfg.farewell=$('cfg-farewell').value.trim()||'¡Te esperamos pronto!';Object.assign(cfg,raw);
+ theme();persist();drawAdmin();toast('Cambios guardados en este navegador');return;
  }
  if(t.id==='copy-link'){let n=$('qr-mesa')?.value.trim().replace(/[^0-9A-Za-z\-]/g,'')||'3';let url=new URL(location.href);url.searchParams.set('mesa',n);if(location.protocol==='file:')toast('Publicá la página para compartir el enlace');else if(navigator.clipboard?.writeText)navigator.clipboard.writeText(url.toString()).then(()=>toast('Enlace copiado')).catch(()=>toast('No se pudo copiar'))}
 }
@@ -2838,21 +2762,10 @@ document.addEventListener('change',async e=>{
   drawAdminProducts();drawProducts();toast('Fotografía agregada. Reemplaza la ilustración.');
  }catch(err){toast('No se pudo procesar la fotografía')}finally{URL.revokeObjectURL(objectUrl)}
 });
-document.addEventListener('change',async e=>{if(e.target.id==='cfg-logo-file'){
- try{await processLogoFile(e.target.files?.[0])}catch(err){toast(err.message||'No se pudo cargar el logo')}
-}});
 document.addEventListener('input',e=>{
- if(['cfg-color-accent','cfg-color-ink','cfg-color-soft'].includes(e.target.id)){
-  let p={accent:$('cfg-color-accent').value,ink:$('cfg-color-ink').value,soft:$('cfg-color-soft').value};setDraftPalette(p);
- }
  if(['cfg-name','cfg-sub','cfg-hero-eyebrow','cfg-hero-title','cfg-hero-desc'].includes(e.target.id))renderBrandPreview();
 });
-document.addEventListener('change',e=>{if(e.target.id==='kitchen-paper-width'){cfg.kitchenPaperWidth=e.target.value==='58'?'58':'80';persist();toast('Ancho de comanda guardado');return}if(e.target.id==='cfg-theme'){
- const val=e.target.value;
- if(val!=='custom') {draftBrand.palette={...paletteFor(val)};for(const k of ['accent','ink','soft'])$('cfg-color-'+k).value=draftBrand.palette[k]}
- renderBrandPreview();
-}});
-
+document.addEventListener('change',e=>{if(e.target.id==='kitchen-paper-width'){cfg.kitchenPaperWidth=e.target.value==='58'?'58':'80';persist();toast('Ancho de comanda guardado');return}});
 $('search').addEventListener('input',e=>{search=e.target.value.trim();drawProducts()});
 document.addEventListener('input',e=>{if(e.target.id==='admin-search')drawAdminProducts()});
 $('close-dialog').addEventListener('click',closeDialog);
@@ -2865,7 +2778,7 @@ if(t.dataset.stock){sold[t.dataset.stock]=!t.checked;persist();drawAdminProducts
 if(t.dataset.price){let p=getP(t.dataset.price);if(!p)return;pricing[p.id]=Math.max(0,Number(t.value)||0);repriceCart();persist();drawProducts();drawCart();toast('Precio actualizado');return}
 if(t.dataset.units){stock[t.dataset.units]=t.value.trim()===''?null:Math.max(0,Math.round(Number(t.value)||0));persist();drawProducts();drawAdminProducts();toast('Stock actualizado');return}
 });
-window.addEventListener('storage',e=>{if(e.key===STORE+'-seen'){seenFarewells=storage.get(STORE+'-seen',{});drawCustomerTracker();return}if(e.key===STORE){let v=storage.get(STORE,{});data.splice(window.MENU_CATALOG.length,Infinity,...(v.additions||[]));drawFilters();cart=v.cart||[];orders=v.orders||[];sold=v.sold||{};pricing=v.pricing||{};stock=v.stock||{};productPhotos=v.productPhotos||{};sessions=v.sessions||{};sessionHistory=v.sessionHistory||{};tableAccess=v.tableAccess||{};cfg={...cfg,...(v.cfg||{})};theme();drawProducts();drawCart();drawCustomerTracker();if(view==='admin')drawAdmin();checkFarewell()}});
+window.addEventListener('storage',e=>{if(e.key===STORE+'-seen'){seenFarewells=storage.get(STORE+'-seen',{});drawCustomerTracker();return}if(e.key===STORE){let v=storage.get(STORE,{});data.splice(window.MENU_CATALOG.length,Infinity,...(v.additions||[]));drawFilters();cart=v.cart||[];orders=v.orders||[];sold=v.sold||{};pricing=v.pricing||{};stock=v.stock||{};productPhotos=v.productPhotos||{};sessions=v.sessions||{};sessionHistory=v.sessionHistory||{};tableAccess=v.tableAccess||{};cfg=localSettings({...cfg,...(v.cfg||{})});theme();drawProducts();drawCart();drawCustomerTracker();if(view==='admin')drawAdmin();checkFarewell()}});
 $('table-badge').textContent='Mesa '+mesa;$('side-table').textContent='Mesa '+mesa;theme();drawFilters();drawTableAccess();drawProducts();drawCart();drawCustomerTracker();setTimeout(checkFarewell,2000);
 })();
 </script>
