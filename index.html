@@ -398,16 +398,64 @@ html[data-theme="ocean"] .hero{background:#d5e8ea}html[data-theme="ocean"] .topl
  .identity-copy textarea{width:100%;resize:vertical;min-height:64px}
 }
 </style>
-<style>@media(max-width:380px){.service-tabs button{min-width:0;white-space:normal;padding:9px 4px}}.pdfrow{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid #ddd}.pdfrow section{display:grid;grid-template-columns:minmax(0,1fr) minmax(95px,30%);gap:8px}.pdfrow input,.pdfrow select,#pdf-file{width:100%;min-width:0;font-size:16px;border:1px solid #dccfc2;border-radius:9px;padding:8px;background:white;color:var(--ink)}.pdfrow input[type=checkbox]{height:19px;accent-color:var(--accent)}.pdfrow small,.pdfrow section input[name=title]{grid-column:1/-1}.pdfbar{position:sticky;bottom:0;background:white;padding:10px 0}.pdfrow small{overflow-wrap:anywhere}</style></head>
+<style>@media(max-width:380px){.service-tabs button{min-width:0;white-space:normal;padding:9px 4px}}.pdfrow{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid #ddd}.pdfrow section{display:grid;grid-template-columns:minmax(0,1fr) minmax(95px,30%);gap:8px}.pdfrow input,.pdfrow select,#pdf-file{width:100%;min-width:0;font-size:16px;border:1px solid #dccfc2;border-radius:9px;padding:8px;background:white;color:var(--ink)}.pdfrow input[type=checkbox]{height:19px;accent-color:var(--accent)}.pdfrow small,.pdfrow section input[name=title]{grid-column:1/-1}.pdfbar{position:sticky;bottom:0;background:white;padding:10px 0}.pdfrow small{overflow-wrap:anywhere}</style><style>
+.dishpic.drawing img{object-fit:contain;background:white;padding:12%;position:absolute;inset:0}
+.dishpic.weekly{background:#fff9f1}
+.dishpic.weekly img{border-radius:50%;width:84%;height:auto;aspect-ratio:1;box-shadow:0 4px 10px #54251924}
+.dishpic.weekly img,.dishpic.own img{min-width:0;min-height:0}
+.dishpic.own img{position:absolute;inset:0}
+.menu-item.featured-item{box-shadow:0 0 0 2px var(--accent)}
+.hero .hero-copy{flex:1;min-width:0}
+#feature{width:42%;align-self:center;display:grid;gap:8px;justify-items:center;padding:22px 30px 16px 0}
+#feature-card{display:flex;align-items:center;justify-content:center;gap:20px;width:100%;min-width:0;border:none;background:transparent;color:var(--ink);text-align:left;padding:0}
+#feature-card .dishpic{width:clamp(120px,14vw,180px);height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 10px 25px #72382920;background:white}
+#feature-card .weekly img{width:100%;height:100%}
+.feature-text{display:grid;gap:6px;min-width:0;overflow-wrap:anywhere}
+.feature-text small{color:var(--accent);font-size:10px;text-transform:uppercase;letter-spacing:.09em;font-weight:800}
+.feature-text strong{font:700 clamp(20px,2.2vw,30px)/1.06 Georgia,serif}
+.feature-text b{font-size:16px}
+#feature-nav{display:flex;align-items:center;gap:4px;font-size:11px;font-variant-numeric:tabular-nums;font-weight:750}
+#feature-nav button{width:36px;height:36px;border:0;border-radius:50%;background:#ffffffa8;color:var(--accent);font:600 21px/1 system-ui;padding:0}
+#feature-nav #feature-pause{font-size:13px}
+#feature-position{min-width:40px;text-align:center}
+.week-config{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}
+.week-config label{display:grid;gap:6px;font-size:13px;font-weight:700;min-width:0}
+.week-config input,.week-config select{min-width:0;width:100%;padding:10px;border-radius:10px;background:white;border:1px solid var(--line);color:var(--ink);font-size:16px}
+@media(max-width:900px){
+ .hero .hero-copy{padding:20px 16px}
+ #feature{width:44%;padding:16px 12px 14px 0}
+ #feature-card{flex-direction:column;text-align:center;gap:10px}
+ #feature-card .dishpic{width:116px}
+ .feature-text{gap:4px}
+}
+@media(max-width:620px){
+ .hero{flex-direction:column}
+ .hero .hero-copy{width:100%;max-width:none;box-sizing:border-box;padding:18px 18px 14px}
+ .hero .hero-copy h1{font-size:29px;margin:6px 0 8px;white-space:normal}
+ .hero .hero-copy p{max-width:none;font-size:12px}
+ #feature{width:calc(100% - 24px);margin:0 12px 12px;background:#fffdf9;border-radius:16px;padding:12px;box-sizing:border-box}
+ #feature-card{flex-direction:row;text-align:left;justify-content:flex-start;gap:15px}
+ #feature-card .dishpic{width:clamp(74px,23vw,112px)}
+ .feature-text strong{font-size:20px}
+ .feature-text small{font-size:9px}
+ .feature-text b{font-size:14px}
+ #feature-nav button{background:var(--soft)}
+}
+@media(prefers-reduced-motion:no-preference){#feature-card>*{animation:feature-in .46s ease-out both}}
+@keyframes feature-in{from{opacity:.15;transform:translateX(7px)}to{opacity:1;transform:none}}
+</style>
+</head>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol><symbol id="i-bag" viewBox="0 0 24 24"><path d="M4 8h16l-1 13H5L4 8ZM9 9V6a3 3 0 0 1 6 0v3"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 2h14v20l-3-2-4 2-4-2-3 2zM8 7h8M8 11h8M8 15h5"/></symbol><symbol id="i-plate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M2 3v17M22 3v17"/></symbol><symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4 7h13v7a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 9h3a2 2 0 0 1 0 5h-3M8 2v3M12 2v3"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M20 5c-2-2-5-2-7 0l-1 1-1-1c-2-2-5-2-7 0s-2 5 0 7l8 8 8-8c2-2 2-5 0-7z"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor"/></symbol><symbol id="i-social" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 11 6-4M9 13l6 4"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v6M14 11v6"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.2 6.5L22 9.5l-5 4.9 1.2 7L12 18l-6.2 3.4 1.2-7-5-4.9 6.8-1z"/></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h13v12H2zM15 10h4l3 4v4h-7M6 18a2 2 0 1 0 4 0M17 18a2 2 0 1 0 4 0"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M7 12V5h10v7M12 2l5 4-5 4M5 14v6h14v-6"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol><symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10H12V2Zm3 0a9 9 0 0 1 7 7h-7V2Z"/></symbol></svg>
 <div id="monti-splash" class="monti-splash" aria-hidden="true"><div class="splash-card"><img id="splash-logo" src="monti.png" alt=""><strong id="splash-name" hidden></strong><span>Una carta para disfrutar</span><div class="splash-line"></div></div></div><div class="topline"></div>
 <header class="mast"><div class="mast-in"><div class="brand"><img id="logo" src="monti.png" alt="Monti"><div class="brand-text"><b id="brand-name">Monti</b><small id="brand-subtitle">Bar de pastas y café</small></div></div><div class="mast-controls"><div class="badge-lite" id="table-badge">Mesa 3</div><button class="ghost-btn" id="admin-toggle" aria-label="Cambiar entre menú y panel del local"><svg><use href="#i-grid"/></svg><span>Vista negocio</span></button><button class="icon-btn" id="header-cart" aria-label="Ver carrito"><svg><use href="#i-bag"/></svg><span class="cart-n" id="cart-count" hidden>0</span></button></div></div><div class="demo-ribbon"><strong>DEMO INTERACTIVA</strong> · No se envían pedidos ni se procesan pagos reales.</div></header>
 <div id="order-float" hidden aria-live="polite"></div>
 <main id="customer-view"><div class="wrap"><div id="table-access-banner" class="table-access-banner locked" role="status" aria-live="polite"></div><section id="customer-tracker" class="customer-tracker" hidden></section><section class="hero"><div class="hero-copy"><span class="eyebrow" id="hero-eyebrow">DESCUBRÍ · ELEGÍ · DISFRUTÁ</span><h1 id="hero-heading">Todo lo que te gusta,
-a un toque.</h1><p id="hero-intro">Explorá la carta, descubrí tus favoritos y hacé tu pedido de forma fácil y rápida.</p><button type="button" id="how-it-works" class="monti-help"><svg><use href="#i-share"/></svg> ¿Cómo funciona?</button></div><div class="hero-photos" aria-label="Ilustraciones originales de Tu Menú"><span class="hero-spark s1">✦</span><div class="hero-photo hero-art one" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M15 60c5-29 19-38 35-38s31 9 35 38M10 65h80M50 11v12"/><path d="M24 51q8-9 17-1 7-13 17-1 10-10 19 1"/><circle cx="50" cy="11" r="3"/></svg></div><div class="hero-photo hero-art two" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M22 38h52v32Q72 83 48 83T22 70Z"/><path d="M74 45q18-5 16 12-1 11-16 12M17 87h63M35 14q-7 8 0 17M53 12q-7 9 0 19"/></svg></div><div class="hero-photo hero-art three" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M19 69 49 28 80 69Z"/><path d="M19 69h61v13H19Z"/><path d="M30 58h41M38 46h22"/><circle cx="49" cy="23" r="5"/></svg></div><span class="hero-spark s2">✦</span></div></section>
+a un toque.</h1><p id="hero-intro">Explorá la carta, descubrí tus favoritos y hacé tu pedido de forma fácil y rápida.</p><button type="button" id="how-it-works" class="monti-help"><svg><use href="#i-share"/></svg> ¿Cómo funciona?</button></div><div id="feature" role="region" aria-label="Destacados de Monti" hidden>
+<button id="feature-card" type="button" title="Ver en la carta"></button>
+<div id="feature-nav"><button type="button" id="feature-prev" aria-label="Plato anterior">‹</button><span id="feature-position"></span><button type="button" id="feature-next" aria-label="Plato siguiente">›</button><button type="button" id="feature-pause" aria-label="Pausar carrusel">Ⅱ</button></div></div></section>
 <div class="main-layout"><div class="main-col"><div class="sectiontop"><div><h2>Elegí algo rico</h2><p>Explorá nuestra carta a tu manera</p></div><div class="service-tabs" id="service-tabs"><button class="active" data-service="resto">Restaurante</button><button data-service="cafe">Cafetería</button><button data-service="casa">Monti en Casa</button></div></div>
-<div class="filterbar"><label class="search-box"><svg><use href="#i-search"/></svg><input id="search" type="search" placeholder="Buscá platos, cafés, postres…" autocomplete="off" aria-label="Buscar productos"></label><div class="chips" id="chips"></div></div><div id="products"></div><p class="info-note" id="catalog-note">Carta de prueba · Consultá disponibilidad y precios con el local.</p></div><aside class="checkout-side"><div class="side-title"><strong>Tu pedido</strong><span id="side-table">Mesa 3</span></div><div id="cart-side"></div></aside></div></div></main>
+<div class="filterbar"><label class="search-box"><svg><use href="#i-search"/></svg><input id="search" type="search" placeholder="Buscá platos, cafés, postres…" autocomplete="off" aria-label="Buscar productos"></label><div class="chips" id="chips"></div></div><div id="products"></div><p class="info-note" id="catalog-note">Imágenes ilustrativas · Consultá disponibilidad y precios con el local.</p></div><aside class="checkout-side"><div class="side-title"><strong>Tu pedido</strong><span id="side-table">Mesa 3</span></div><div id="cart-side"></div></aside></div></div></main>
 <section id="admin-view" hidden><div class="wrap"><div class="admin-hero"><div><span class="eyebrow">Panel de demostración</span><h2>Gestión de tu local</h2><p>Habilitá mesas y gestioná cada pedido directamente en su tarjeta. Esta demo comparte datos solo entre pestañas del mismo navegador.</p></div><button id="back-menu">← Ver menú</button></div><div class="admin-grid" id="metrics"></div><div class="admin-actions" id="admin-tabs"><button data-admin-tab="dashboard">Resumen</button><button class="active" data-admin-tab="tables">Mesas y cuentas</button><button data-admin-tab="orders">Pedidos</button><button data-admin-tab="products">Productos</button><button data-admin-tab="settings">Personalización</button></div><div id="admin-content"></div></div></section>
 <div class="mobile-cart" id="mobile-cart" hidden><button class="primary" id="mobile-cart-button"><span>Ver mi pedido · <span id="mobile-num">0</span> productos</span><span id="mobile-total">$0 →</span></button></div>
 <footer class="footer"><span id="footer-local">Monti · Demostración independiente. No es una carta oficial ni procesa pedidos o pagos reales.</span><span>Responsive · PC · Android · iPhone</span></footer>
@@ -2315,7 +2363,7 @@ function theme(){
  $('hero-eyebrow').textContent=cfg.heroEyebrow||'DESCUBRÍ · ELEGÍ · DISFRUTÁ';
  $('hero-heading').textContent=cfg.heroTitle||'Todo lo que te gusta,\na un toque.';
  $('hero-intro').textContent=cfg.heroDescription||'Explorá la carta, descubrí tus favoritos y hacé tu pedido de forma fácil y rápida.';
- $('catalog-note').textContent='Carta de prueba · Consultá disponibilidad y precios con el local.';
+ $('catalog-note').textContent='Imágenes ilustrativas · Consultá disponibilidad y precios con el local.';
  document.title=cfg.name+' · Menú interactivo';$('footer-local').textContent=cfg.name+' · Demostración independiente. No es una carta oficial ni procesa pedidos o pagos reales.';
 }
 function renderBrandPreview(){
@@ -2356,14 +2404,14 @@ function placeholderIllustration(p){
 }
 function pic(p){
  const fallback=`<span class="dish-no-photo" aria-label="Imagen ilustrativa de muestra">${placeholderIllustration(p)}<small class="dish-placeholder-caption">${esc(cfg.name.toUpperCase())}</small></span>`;
- const url=typeof productPhotos[p.id]==='string'&&productPhotos[p.id].startsWith('data:image/')?productPhotos[p.id]:'';
- return `<div class="dishpic ${url?'is-loading':'no-photo'}">${url?`<img loading="lazy" src="${esc(url)}" alt="Fotografía de ${esc(p.name)}" onload="this.parentNode.classList.remove('is-loading');this.parentNode.classList.add('has-photo')" onerror="this.parentNode.classList.remove('is-loading');this.remove()">`:''}${fallback}</div>`;
+ const {url,kind}=menuImage(p);
+ return `<div class="dishpic ${kind} ${url?'is-loading':'no-photo'}">${url?`<img loading="lazy" src="${esc(url)}" alt="${kind==='drawing'?'Ilustración de la carta':kind==='weekly'?'Foto ilustrativa del menú semanal':esc(p.name)}" onload="this.parentNode.classList.remove('is-loading');this.parentNode.classList.add('has-photo')" onerror="this.parentNode.classList.remove('is-loading');this.remove()">`:''}${fallback}</div>`;
 }
 function catOrder(){return [...new Set(data.filter(p=>p.sec===service).map(p=>p.cat))]}
 function drawFilters(){let categories=['Todos',...catOrder()];$('chips').innerHTML=categories.map(c=>`<button data-cat="${esc(c)}" class="${category===c?'active':''}">${esc(c)}</button>`).join('');$('service-tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.service===service));}
-function drawProducts(){let arr=data.filter(p=>p.sec===service);
+function drawProducts(){refreshSlides();let arr=data.filter(p=>p.sec===service);
 arr=arr.filter(p=>category==='Todos'||p.cat===category).filter(p=>(p.name+' '+p.desc+' '+p.cat).toLocaleLowerCase('es').includes(search.toLocaleLowerCase('es')));
-const tableReady=isTableEnabled(mesa);let groups=catOrder().filter(c=>arr.some(p=>p.cat===c));let html=groups.map(c=>{let rows=arr.filter(p=>p.cat===c);return `<section class="menu-category" id="cat-${c.replace(/\W/g,'-')}"><div class="cat-heading"><h3>${esc(c)}</h3><span>${rows.length} opciones</span></div><div class="menu-grid">${rows.map(p=>{let off=!available(p);return `<article class="menu-item ${off?'sold':''}">${pic(p)}<div class="item-info">${p.tag?`<span class="item-tag ${p.tag.toLowerCase().includes('nuevo')||p.tag.includes('Menú')?'hot':''}">${esc(p.tag)}</span>`:''}<div class="item-name">${esc(p.name)}</div><p class="item-desc">${esc(p.desc)}</p><div class="item-bottom"><span class="item-price">${money(getPrice(p))}</span>${off?'<span class="sold-badge">No disponible</span>':`<button class="add-btn ${tableReady?'':'disabled-add'}" data-product="${p.id}" ${tableReady?'':'disabled title="Esperá a que habiliten tu mesa"'} aria-label="${tableReady?'Agregar':'Mesa bloqueada, no se puede agregar'} ${esc(p.name)}"><svg><use href="#${tableReady?'i-plus':'i-lock'}"/></svg></button>`}</div></div></article>`}).join('')}</div></section>`}).join('');$('products').innerHTML=html||'<div class="no-results">No encontramos productos con esa búsqueda. Probá con otra palabra.</div>'}
+const tableReady=isTableEnabled(mesa);let groups=catOrder().filter(c=>arr.some(p=>p.cat===c));let html=groups.map(c=>{let rows=arr.filter(p=>p.cat===c);return `<section class="menu-category" id="cat-${c.replace(/\W/g,'-')}"><div class="cat-heading"><h3>${esc(c)}</h3><span>${rows.length} opciones</span></div><div class="menu-grid">${rows.map(p=>{let off=!available(p);return `<article class="menu-item ${off?'sold':''}">${pic(p)}<div class="item-info">${itemLabels(p)}<div class="item-name">${esc(p.name)}</div><p class="item-desc">${esc(p.desc)}</p><div class="item-bottom"><span class="item-price">${money(getPrice(p))}</span>${off?'<span class="sold-badge">No disponible</span>':`<button class="add-btn ${tableReady?'':'disabled-add'}" data-product="${p.id}" ${tableReady?'':'disabled title="Esperá a que habiliten tu mesa"'} aria-label="${tableReady?'Agregar':'Mesa bloqueada, no se puede agregar'} ${esc(p.name)}"><svg><use href="#${tableReady?'i-plus':'i-lock'}"/></svg></button>`}</div></div></article>`}).join('')}</div></section>`}).join('');$('products').innerHTML=html||'<div class="no-results">No encontramos productos con esa búsqueda. Probá con otra palabra.</div>'}
 function cartItemHtml(i){return `<div class="cart-line"><div class="cart-line-main"><div class="cart-line-name">${esc(i.name)}</div>${i.choices.length?`<div class="cart-line-opts">${esc(i.choices.join(' · '))}</div>`:''}<div class="qtyrow"><div class="qty-controls"><button type="button" data-qty="${esc(i.key)}" data-delta="-1" aria-label="Restar una unidad de ${esc(i.name)}">−</button><span>${i.qty}</span><button type="button" data-qty="${esc(i.key)}" data-delta="1" ${isTableEnabled(mesa)?'':'disabled title="Mesa no habilitada"'} aria-label="Sumar una unidad de ${esc(i.name)}">+</button></div><button type="button" class="cart-remove" data-remove="${esc(i.key)}" aria-label="Quitar ${esc(i.name)} del carrito"><svg aria-hidden="true"><use href="#i-trash"/></svg><span>Quitar</span></button></div></div><strong class="cart-line-price">${money(i.price*i.qty)}</strong></div>`}
 function cartHTML(isModal=false){if(!cart.length)return `<div class="cart-empty"><div class="empty-plate"><svg><use href="#i-plate"/></svg></div><b>Tu pedido está vacío</b><span>${isTableEnabled(mesa)?'Sumá algo rico de la carta.':'El mostrador habilitará tu mesa para que puedas pedir.'}</span></div>`;return `<div class="cart-items">${cart.map(cartItemHtml).join('')}</div><div class="cart-summary"><div class="sum-line"><span>${itemCount()} productos</span><b>${money(total())}</b></div><div class="sum-total"><span>Total</span><strong>${money(total())}</strong></div><button class="primary full" data-checkout ${isTableEnabled(mesa)?'':'disabled title="Esperá a que habiliten tu mesa"'}>${isTableEnabled(mesa)?'Continuar con mi pedido →':'Mesa sin habilitar'}</button><p class="tiny">Sin pago online · Confirmación de prueba</p></div>`}
 function drawCart(){drawTableAccess();repriceCart();let n=itemCount();$('cart-side').innerHTML=cartHTML();$('cart-count').textContent=n;$('cart-count').hidden=!n;$('mobile-cart').hidden=(!n||view!=='customer');$('mobile-num').textContent=n;$('mobile-total').textContent=money(total())+' →';}
@@ -2481,8 +2529,8 @@ function drawAdmin(){let active=activeSessions(),openOrders=orders.filter(o=>!or
  if(adminTab==='dashboard'){drawDashboard()}
  else if(adminTab==='tables'){$('admin-content').innerHTML=tableCardsHTML()}
  else if(adminTab==='orders'){$('admin-content').innerHTML=`<div class="admin-card"><h3>Pedidos automáticos</h3><p class="field-note">Cambiar el estado actualiza el seguimiento del cliente en la misma sesión del navegador. En producción se conectará a una base de datos compartida.</p>${orders.length?orders.map(o=>`<div class="admin-row"><div><b>#${esc(o.number)} · Mesa ${esc(o.table)}</b> <span class="pill ${!inKitchen(o)?'ok':''}">${esc(orderStatusText(o))}</span><p>${new Date(o.created).toLocaleString('es-AR',{dateStyle:'short',timeStyle:'short'})} · ${esc(o.name||'Sin nombre')}</p><p>${o.items.map(i=>esc(i.qty+' × '+i.name+(i.choices.length?' ('+i.choices.join(', ')+')':''))).join('<br>')}</p>${o.note?`<p><b>Nota:</b> ${esc(o.note)}</p>`:''}<button type="button" class="secondary ticket-action" data-print-order="${esc(o.id)}">Imprimir comanda</button><p><b>${money(o.amount)}</b> · ${ordersAreClosed(o)?'Mesa cerrada':'Cuenta abierta'}</p></div><div class="ad-buttons"><select aria-label="Estado del pedido" data-status="${o.id}" class="price-input admin-status" ${ordersAreClosed(o)?'disabled':''}>${orderSteps.map((st,k)=>`<option value="${st}" ${k===orderStep(o)?'selected':''}>${stepTitles[k]}</option>`).join('')}</select></div></div>`).join(''):'<div class="no-results">Todavía no hay pedidos. Volvé a la carta y simulá uno.</div>'}</div>`}
- else if(adminTab==='products'){$('admin-content').innerHTML=`<div class="admin-card"><h3>Productos, fotos y disponibilidad</h3><button class="primary" id="pdf-open">Importar carta PDF</button><p class="field-note">Si un producto no tiene foto, se muestra la ilustración propia de Tu Menú. Podés cargar una fotografía real del negocio o quitarla cuando quieras. Los cambios de esta demo se guardan solo en este navegador.</p><div class="field"><input id="admin-search" placeholder="Buscar un producto" type="search" aria-label="Buscar en panel de productos"></div><div id="admin-products"></div></div>`;drawAdminProducts()}
- else {$('admin-content').innerHTML=brandSettingsHTML()+`<div class="admin-card"><h3>Redes sociales y reseñas</h3><div class="admin-form"><label>Instagram (URL)<input id="cfg-instagram" type="url" placeholder="https://instagram.com/..." value="${esc(cfg.instagram)}"></label><label>Facebook (URL)<input id="cfg-facebook" type="url" placeholder="https://facebook.com/..." value="${esc(cfg.facebook)}"></label><label>TikTok (URL)<input id="cfg-tiktok" type="url" placeholder="https://tiktok.com/@..." value="${esc(cfg.tiktok)}"></label><label>Google Reseñas<input id="cfg-google" type="url" placeholder="https://g.page/r/.../review" value="${esc(cfg.googleReview)}"></label><label>Mensaje al solicitar la cuenta<input id="cfg-farewell" maxlength="190" value="${esc(cfg.farewell)}"></label></div><p class="field-note">El agradecimiento aparece cuando el cliente pide la cuenta. Solo se muestran los enlaces configurados. Los cambios se guardan en este navegador.</p><div class="identity-save-actions"><button class="primary" id="cfg-save">Guardar cambios</button></div></div><div class="admin-card"><h3>Códigos QR por mesa</h3><p class="monti-subtitle">Cada QR abre la carta de la mesa correspondiente. El carrito se activa únicamente cuando el mostrador habilita esa mesa.</p><div class="monti-qrhelp"><b>QR físico:</b> requiere una URL pública accesible desde el celular. Para pedidos en tiempo real entre celulares y mostrador hará falta conectar un backend seguro; esta demo solo sincroniza pestañas del mismo navegador.</div><div class="monti-qrform"><label>URL pública del menú<input id="qr-base" type="url" placeholder="https://tu-local.com/" value="${location.protocol==='https:'&&!/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)?esc(location.origin+location.pathname):''}" autocomplete="url"></label><label>Mesa inicial<input id="qr-start" type="number" min="1" max="999" value="1"></label><label>Cantidad de mesas<input id="qr-amount" type="number" min="1" max="36" value="6"></label></div><div class="monti-qr-actions"><button class="primary" id="qr-generate">Generar códigos QR</button><button class="secondary" id="qr-print" disabled>Imprimir QR</button></div><div id="qr-message" aria-live="polite"></div><div id="qr-results" class="monti-qrgrid"></div></div><div class="admin-card"><h3>Pruebas de esta demo</h3><p class="field-note">Podés iniciar otra prueba sin abrir incógnito. Esto limpia pedidos, habilitaciones de mesas y carrito de este navegador; mantiene los ajustes del negocio.</p><button class="secondary" id="reset-demo-ask">Reiniciar pedidos y mesas de prueba</button></div>`;renderBrandPreview()}
+ else if(adminTab==='products'){$('admin-content').innerHTML=`<div class="admin-card"><h3>Productos, fotos y disponibilidad</h3><button class="primary" id="new-product">Agregar producto</button> <button class="secondary" id="pdf-open">Importar carta PDF</button><p class="field-note">La carta usa imágenes de Monti e ilustraciones de referencia. Los productos nuevos llevan la etiqueta «Nuevo» durante 7 días. Podés cargar una fotografía real del negocio o quitarla cuando quieras. Los cambios de esta demo se guardan solo en este navegador.</p><div class="field"><input id="admin-search" placeholder="Buscar un producto" type="search" aria-label="Buscar en panel de productos"></div><div id="admin-products"></div></div>`;drawAdminProducts()}
+ else {$('admin-content').innerHTML=brandSettingsHTML()+scheduleHTML()+`<div class="admin-card"><h3>Redes sociales y reseñas</h3><div class="admin-form"><label>Instagram (URL)<input id="cfg-instagram" type="url" placeholder="https://instagram.com/..." value="${esc(cfg.instagram)}"></label><label>Facebook (URL)<input id="cfg-facebook" type="url" placeholder="https://facebook.com/..." value="${esc(cfg.facebook)}"></label><label>TikTok (URL)<input id="cfg-tiktok" type="url" placeholder="https://tiktok.com/@..." value="${esc(cfg.tiktok)}"></label><label>Google Reseñas<input id="cfg-google" type="url" placeholder="https://g.page/r/.../review" value="${esc(cfg.googleReview)}"></label><label>Mensaje al solicitar la cuenta<input id="cfg-farewell" maxlength="190" value="${esc(cfg.farewell)}"></label></div><p class="field-note">El agradecimiento aparece cuando el cliente pide la cuenta. Solo se muestran los enlaces configurados. Los cambios se guardan en este navegador.</p><div class="identity-save-actions"><button class="primary" id="cfg-save">Guardar cambios</button></div></div><div class="admin-card"><h3>Códigos QR por mesa</h3><p class="monti-subtitle">Cada QR abre la carta de la mesa correspondiente. El carrito se activa únicamente cuando el mostrador habilita esa mesa.</p><div class="monti-qrhelp"><b>QR físico:</b> requiere una URL pública accesible desde el celular. Para pedidos en tiempo real entre celulares y mostrador hará falta conectar un backend seguro; esta demo solo sincroniza pestañas del mismo navegador.</div><div class="monti-qrform"><label>URL pública del menú<input id="qr-base" type="url" placeholder="https://tu-local.com/" value="${location.protocol==='https:'&&!/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)?esc(location.origin+location.pathname):''}" autocomplete="url"></label><label>Mesa inicial<input id="qr-start" type="number" min="1" max="999" value="1"></label><label>Cantidad de mesas<input id="qr-amount" type="number" min="1" max="36" value="6"></label></div><div class="monti-qr-actions"><button class="primary" id="qr-generate">Generar códigos QR</button><button class="secondary" id="qr-print" disabled>Imprimir QR</button></div><div id="qr-message" aria-live="polite"></div><div id="qr-results" class="monti-qrgrid"></div></div><div class="admin-card"><h3>Pruebas de esta demo</h3><p class="field-note">Podés iniciar otra prueba sin abrir incógnito. Esto limpia pedidos, habilitaciones de mesas y carrito de este navegador; mantiene los ajustes del negocio.</p><button class="secondary" id="reset-demo-ask">Reiniciar pedidos y mesas de prueba</button></div>`;renderBrandPreview()}
 }
 function ordersAreClosed(o){return !!(findSession(o.sessionId)?.closedAt)}
 function drawCustomerTracker(){
@@ -2550,10 +2598,10 @@ function showFarewell(e){
  const stars=`<div class="farewell-stars" aria-label="Cinco estrellas decorativas; podés dejar la valoración que quieras en Google">${Array.from({length:5},(_,i)=>`<svg style="--star-index:${i}" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>`).join('')}</div>`;
  showDialog('Cuenta solicitada',`<div class="farewell"><div class="farewell-mark"><svg><use href="#i-check"/></svg></div><h4>¡Gracias por visitarnos!</h4><p>${esc(cfg.farewell)}</p><span class="pill ok">Avisamos al mostrador · Mesa ${esc(e.table)}</span><div style="width:100%;border-top:1px solid var(--line);margin:10px 0"></div><b>Por favor, dejanos tu reseña.</b>${stars}<p>Tu opinión nos ayuda a mejorar.</p>${google?`<a class="farewell-review" href="${esc(google)}" target="_blank" rel="noopener noreferrer">Dejar una reseña en Google <svg><use href="#i-share"/></svg></a>`:''}${items?`<span class="farewell-social-title">Seguinos en nuestras redes</span><div class="farewell-links">${items}</div>`:''}<button class="primary full" id="farewell-dismiss">Volver al menú</button></div>`,true)
 }
-function drawAdminProducts(){let q=($('admin-search')?.value||'').toLocaleLowerCase('es');let arr=data.filter(p=>(p.name+' '+p.cat).toLocaleLowerCase('es').includes(q));$('admin-products').innerHTML=arr.map(p=>`<div class="admin-row"><div><b>${esc(p.name)}</b><p>${SEC_LABEL[p.sec]} · ${esc(p.cat)}</p></div><div class="ad-buttons"><label style="font-size:10px;font-weight:800">Precio<input class="price-input" data-price="${p.id}" type="number" min="0" step="1" value="${getPrice(p)}" aria-label="Precio de ${esc(p.name)}"></label><label style="font-size:10px;font-weight:800">Unidades<input class="price-input" data-units="${p.id}" type="number" min="0" step="1" placeholder="Sin límite" value="${stock[p.id]??''}" aria-label="Stock de ${esc(p.name)}"></label><label style="display:flex;align-items:center;gap:7px;font-size:11px"><input class="switch" type="checkbox" data-stock="${p.id}" ${sold[p.id]?'':'checked'}><span>${sold[p.id]?'Agotado':'Disponible'}</span></label><div class="admin-photo-actions"><label class="admin-photo-upload">Cargar foto<input type="file" accept="image/jpeg,image/png,image/webp" data-photo-upload="${p.id}" hidden></label>${productPhotos[p.id]?`<button type="button" class="admin-photo-clear" data-photo-clear="${p.id}">Quitar foto</button><span class="photo-present">Foto propia</span>`:`<span class="photo-present">Ilustración Tu Menú</span>`}</div></div></div>`).join('')}
+function drawAdminProducts(){let q=($('admin-search')?.value||'').toLocaleLowerCase('es');let arr=data.filter(p=>(p.name+' '+p.cat).toLocaleLowerCase('es').includes(q));$('admin-products').innerHTML=arr.map(p=>`<div class="admin-row"><div><b>${esc(p.name)}</b><p>${SEC_LABEL[p.sec]} · ${esc(p.cat)}</p></div><div class="ad-buttons"><label style="font-size:10px;font-weight:800">Precio<input class="price-input" data-price="${p.id}" type="number" min="0" step="1" value="${getPrice(p)}" aria-label="Precio de ${esc(p.name)}"></label><label style="font-size:10px;font-weight:800">Unidades<input class="price-input" data-units="${p.id}" type="number" min="0" step="1" placeholder="Sin límite" value="${stock[p.id]??''}" aria-label="Stock de ${esc(p.name)}"></label><label style="display:flex;align-items:center;gap:7px;font-size:11px"><input class="switch" type="checkbox" data-stock="${p.id}" ${sold[p.id]?'':'checked'}><span>${sold[p.id]?'Agotado':'Disponible'}</span></label><div class="admin-photo-actions"><label class="admin-photo-upload">Cargar foto<input type="file" accept="image/jpeg,image/png,image/webp" data-photo-upload="${p.id}" hidden></label>${productPhotos[p.id]?`<button type="button" class="admin-photo-clear" data-photo-clear="${p.id}">Quitar foto</button><span class="photo-present">Foto propia</span>`:`<span class="photo-present">${menuImage(p).url?'Carta de Monti':'Ilustración de referencia'}</span>`}</div></div></div>`).join('')}
 
 function adminAction(t){
- if(t.dataset.photoClear){delete productPhotos[t.dataset.photoClear];persist();drawAdminProducts();drawProducts();toast('Foto quitada: se muestra la ilustración');return}
+ if(t.dataset.photoClear){delete productPhotos[t.dataset.photoClear];persist();drawAdminProducts();drawProducts();toast('Se restauró la imagen de la carta');return}
  if(t.id==='dashboard-toggle-sample'){dashboardSample=!dashboardSample;drawAdmin();return}
  if(t.id==='dashboard-go-orders'){adminTab='orders';drawAdmin();return}
  if(t.dataset.brandTemplate){draftTemplate=t.dataset.brandTemplate;renderBrandPreview();return}
@@ -2563,8 +2611,9 @@ function adminAction(t){
  if(Object.values(raw).some(v=>v&&!safeUrl(v))){toast('Usá enlaces HTTPS válidos para las redes y Google');return}
  cfg.name=$('cfg-name').value.trim()||'Monti';cfg.subtitle=$('cfg-sub').value.trim();cfg.businessType=$('cfg-business-type').value;
  cfg.heroEyebrow=$('cfg-hero-eyebrow').value.trim()||'DESCUBRÍ · ELEGÍ · DISFRUTÁ';cfg.heroTitle=$('cfg-hero-title').value.trim()||'Todo lo que te gusta, a un toque.';cfg.heroDescription=$('cfg-hero-desc').value.trim()||'Explorá la carta, descubrí tus favoritos y hacé tu pedido de forma fácil y rápida.';
+ cfg.weekly=weekdays.map((_,i)=>$('week-'+i).value);
  cfg.template=draftTemplate;cfg.farewell=$('cfg-farewell').value.trim()||'¡Te esperamos pronto!';Object.assign(cfg,raw);
- theme();persist();drawAdmin();toast('Cambios guardados en este navegador');return;
+ theme();persist();drawProducts();drawAdmin();toast('Cambios guardados en este navegador');return;
  }
  if(t.id==='copy-link'){let n=$('qr-mesa')?.value.trim().replace(/[^0-9A-Za-z\-]/g,'')||'3';let url=new URL(location.href);url.searchParams.set('mesa',n);if(location.protocol==='file:')toast('Publicá la página para compartir el enlace');else if(navigator.clipboard?.writeText)navigator.clipboard.writeText(url.toString()).then(()=>toast('Enlace copiado')).catch(()=>toast('No se pudo copiar'))}
 }
@@ -2577,7 +2626,109 @@ let cards=[];for(let i=0;i<amount;i++){let n=start+i,url=new URL(base.href);url.
 root.innerHTML=cards.join('');$('monti-qr-sheet').innerHTML=cards.join('');print.disabled=false;
 let local=/^(localhost|127\.0\.0\.1)$/.test(base.hostname)||base.protocol!=='https:';message.innerHTML='<div class="monti-feedback">✓ '+amount+' código(s) generados. Cada QR lleva a su mesa.</div>'+(local?'<div class="monti-qrhelp">Atención: esa URL no parece una web pública con HTTPS. Comprobá que sea accesible desde otro celular antes de imprimir.</div>':'<p class="monti-subtitle">Probá escanear uno desde el celular antes de distribuirlo.</p>');}
 function downloadSvg(n){let base=publicMenuUrl();if(!base)return;let url=new URL(base.href);url.searchParams.set('mesa',String(n));let svg=makeQrSvg(url.toString());let blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='TuMenu_Mesa_'+n+'.svg';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);}
-function howItWorks(){showDialog('Tu menú, sin PDF',`<div class="monti-welcome"><p style="font-size:13px;color:var(--muted);line-height:1.65;margin:0">Así funciona la experiencia de una carta digital interactiva:</p><div class="monti-welcome-step"><span>1</span><div><b>Explorá la carta.</b><br>Elegí Restaurante, Cafetería o Monti en Casa.</div></div><div class="monti-welcome-step"><span>2</span><div><b>Personalizá tus platos.</b><br>Elegí tamaños, acompañamientos y agregados.</div></div><div class="monti-welcome-step"><span>3</span><div><b>Enviá tu pedido.</b><br>El pedido aparece automáticamente en mostrador.</div></div><div class="monti-welcome-step"><span>⌗</span><div><b>Un QR por mesa.</b><br>Podés prepararlos desde Vista negocio → Personalización.</div></div><p style="font-size:11px;color:#997568">Versión de demostración local, sin cobros ni pedidos reales.</p><button class="primary full" id="how-close">¡Entendido, quiero explorar! →</button></div>`)}
+const weekdays=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const specials=['','lunes','martes','miercoles','jueves','viernes',''];
+const zoneDay=new Intl.DateTimeFormat('en-US',{timeZone:'America/Argentina/Buenos_Aires',weekday:'short'});
+const weekday=(date=new Date())=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(zoneDay.format(date));
+const chosenSpecial=i=>cfg.weekly?.[i]??specials[i];
+const fresh=(p,now=Date.now())=>Number.isFinite(p.addedAt)&&now>=p.addedAt&&now-p.addedAt<7*86400000;
+function itemLabels(p){
+ const labels=[];
+ if(fresh(p))labels.push('Nuevo');
+ if(p.id===chosenSpecial(weekday())&&available(p))labels.push('Plato del día');
+ else if(p.tag&&p.tag!=='Nuevo')labels.push(p.tag);
+ return labels.map(tag=>`<span class="item-tag ${['Nuevo','Plato del día','Menú semanal'].includes(tag)?'hot':''}">${esc(tag)}</span>`).join(' ');
+}
+function scheduleHTML(){
+ return `<div class="admin-card"><h3>Plato del día</h3><p class="field-note">El banner destaca el plato disponible de cada día según la hora de Buenos Aires. Podés dejar días sin destacado.</p><div class="week-config">${weekdays.map((day,i)=>`<label>${day}<select id="week-${i}"><option value="">Sin destacado</option>${data.filter(p=>p.sec==='resto'&&(!specials.includes(p.id)||specials[i]===p.id)).map(p=>`<option value="${esc(p.id)}" ${chosenSpecial(i)===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>`).join('')}</div></div>`;
+}
+const mediaRoot='branding/menu/';
+const artById={};
+for(const [key,ids] of Object.entries({
+ pasta:'noquis fusillis spaghetti volcan kid-spaghetti',
+ raviol:'ravioles brasato batata casa-ravioles',
+ queso:'mac papas-cheddar mac-mila queso',
+ tuco:'lasagna lasagna-verde salsa-tuco salsa-rosa salsa-bolo',
+ tomate:'suprema-napo caesar mediterranea',
+ tostado:'tostado combo-6',
+ tostadas:'tostadas combo-5 brunch revuelto',
+ torta:'chocotorta mini-choco tiramisu mini-choco-cafe choco-cafe tira-cafe combo-4',
+ flan:'flan',vino:'malbec375 malbec750 chardonnay375 chardonnay750 reserva750 zuccardi375 zuccardi750 tardia',
+ jugo:'exprimido-rest licuado-rest smoothie-rest licuado exprimido smoothie',
+ limon:'jarra-limon1 jarra-limon05 limon-frozen limon-menta limon500 frozen frozen-menta',
+ cafe:'cafe-chico cafe-doble capuccino combo-7 merienda',
+ jarrito:'cafe-jarrito submarino chocolatada frappe frappe-moca',
+ te:'te',medialuna:'medialuna medialuna-jq combo-1 combo-2 combo-3',
+ salsa:'salsa-blanca salsa-pesto'
+}))for(const id of ids.split(' '))artById[id]=key;
+function menuImage(p){
+ const own=productPhotos[p.id];
+ if(typeof own==='string'&&own.startsWith('data:image/'))return {url:own,kind:'own'};
+ const day=specials.indexOf(p.id);
+ if(day>0)return {url:mediaRoot+'day'+day+'.webp',kind:'weekly'};
+ if(p.id.startsWith('focacci-'))return {url:mediaRoot+'day5.webp',kind:'weekly'};
+ const art=artById[p.id]||(/^casa-/.test(p.id)?'pasta':'');
+ return {url:art?mediaRoot+art+'.png':'',kind:'drawing'};
+}
+let slideIndex=0,slideList=[],slideKey='',pauseSlides=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function renderSlide(){
+ const p=slideList[slideIndex],day=weekday();
+ if(!p)return;
+ const today=p.id===chosenSpecial(day),weekly=specials.indexOf(p.id)>0;
+ $('feature-card').dataset.feature=p.id;
+ $('feature-card').innerHTML=`${pic(p)}<span class="feature-text"><small>${today?'Plato del día · '+weekdays[day]:weekly?'Menú semanal · '+weekdays[specials.indexOf(p.id)]:'De la carta'}</small><strong>${esc(weekly?p.name.split(' · ').at(-1):p.name)}</strong><b>${money(getPrice(p))}</b></span>`;
+ $('feature-nav').hidden=slideList.length<2;
+ $('feature-position').textContent=(slideIndex+1)+' / '+slideList.length;
+ $('feature-pause').textContent=pauseSlides?'▶':'Ⅱ';
+ $('feature-pause').setAttribute('aria-label',pauseSlides?'Reanudar carrusel':'Pausar carrusel');
+}
+function refreshSlides(){
+ const today=chosenSpecial(weekday());
+ const ids=[...new Set([today,...specials.filter((id,i)=>id&&chosenSpecial(i)===id),'flan','ravioles','chocotorta','noquis','focacci-mila'])].filter(Boolean);
+ const next=ids.map(getP).filter(p=>p&&available(p)).slice(0,5);
+ const key=next.map(p=>p.id).join('|');
+ if(key!==slideKey){slideKey=key;slideIndex=0}
+ slideList=next;
+ $('feature').hidden=!next.length;
+ renderSlide();
+}
+function moveSlide(by){
+ if(!slideList.length)return;
+ slideIndex=(slideIndex+by+slideList.length)%slideList.length;renderSlide();
+}
+function openFeatured(id){
+ const p=getP(id);if(!p)return;
+ setService(p.sec);category=p.cat;drawFilters();drawProducts();
+ const item=$('products').querySelector('[data-product="'+p.id+'"]')?.closest('article');
+ if(item){item.scrollIntoView({block:'center',behavior:'smooth'});item.classList.add('featured-item');setTimeout(()=>item.classList.remove('featured-item'),2300)}
+}
+function howItWorks(){
+ showDialog('Tu mesa en 3 pasos',`<div class="monti-welcome">
+ <div class="monti-welcome-step"><span>1</span><div><b>Elegí tu pedido</b><br>Sumá tus favoritos y confirmá el pedido desde el carrito.</div></div>
+ <div class="monti-welcome-step"><span>2</span><div><b>Seguí tu pedido</b><br>Vas a ver cuándo lo reciben, lo preparan y sale hacia tu mesa.</div></div>
+ <div class="monti-welcome-step"><span>3</span><div><b>Pedí la cuenta</b><br>Cuando termines, avisá al mostrador desde el celular.</div></div>
+ <button class="primary full" id="how-close">Ver carta · Mesa ${esc(mesa)}</button></div>`);
+}
+function welcomeQR(){
+ const table=new URLSearchParams(location.search).get('mesa');
+ if(!table||table!==mesa||customerOrders().length||cart.length)return;
+ const key=STORE+'-intro-'+mesa;
+ try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,'1')}catch{}
+ howItWorks();
+}
+function startHighlights(){
+ welcomeQR();
+ let lastDay=weekday(),newIds=data.filter(p=>fresh(p)).map(p=>p.id).join(',');
+ function syncTime(){
+  const nowDay=weekday(),ids=data.filter(p=>fresh(p)).map(p=>p.id).join(',');
+  if(nowDay!==lastDay||ids!==newIds){lastDay=nowDay;newIds=ids;drawProducts()}
+ }
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncTime()});
+ setInterval(syncTime,60000);
+ setInterval(()=>{
+  if(!pauseSlides&&!document.hidden&&view==='customer'&&$('overlay').hidden&&slideList.length>1&&!$('feature-card').matches(':focus'))moveSlide(1);
+ },5500);
+}
 
 // Las tres cartas verificadas tienen variantes y precios compartidos entre columnas.
 const knownMenus={"e5f149f76963f8b85b9cf746a2c091b1084ca27ab363fcffa05c92af25b926a1": "resto", "8f7be24ca047b13b14448829545bba536f5594fabead154bf7cff79f777d3925": "cafe", "90ae21eafbfabb21e6c50947ac1d9386682c3199889d64af0a535b0f338f2b27": "casa"};
@@ -2633,6 +2784,37 @@ async function readMenu(file,sec){
  }finally{await task.destroy()}
  return result;
 }
+function addDishDialog(){
+ showDialog('Agregar producto',`<form id="new-dish" class="week-config" style="grid-template-columns:1fr">
+ <label>Sección<select name="sec">${Object.entries(SEC_LABEL).map(([k,label])=>`<option value="${k}">${label}</option>`).join('')}</select></label>
+ <label>Nombre<input name="name" maxlength="120" required placeholder="Ej. Ravioles de calabaza"></label>
+ <label>Categoría<input name="cat" required maxlength="60" list="dish-categories" placeholder="Ej. Pastas"></label>
+ <datalist id="dish-categories"></datalist>
+ <label>Descripción opcional<input name="desc" maxlength="260"></label>
+ <label>Precio en pesos<input name="price" type="number" min="1" max="99999999" inputmode="numeric" required></label>
+ <p class="field-note" role="status" id="dish-note">La etiqueta «Nuevo» se mostrará durante 7 días. Podés cargar la foto desde Productos.</p>
+ <button type="submit" class="primary full">Agregar a la carta</button></form>`);
+ const form=$('new-dish'),note=$('dish-note');
+ function categories(){
+  const names=new Set(data.filter(p=>p.sec===form.elements.sec.value).map(p=>p.cat));
+  $('dish-categories').innerHTML=Array.from(names,c=>`<option value="${esc(c)}"></option>`).join('');
+ }
+ categories();form.elements.sec.onchange=categories;
+ form.onsubmit=event=>{
+  event.preventDefault();
+  const fields=new FormData(form),value=k=>String(fields.get(k)||'').trim();
+  const p={id:'local-'+genId(),sec:value('sec'),name:value('name'),cat:value('cat'),price:Number(value('price')),desc:value('desc'),photo:'',tag:'',opts:[],addedAt:Date.now()};
+  if(!p.name||!p.cat||p.cat.toLowerCase()==='todos'||!Number.isSafeInteger(p.price)||p.price<=0){note.textContent='Revisá el nombre, la categoría y el precio.';return}
+  if(data.some(item=>menuKey(item)===menuKey(p))){note.textContent='Ese producto ya existe en esta sección.';return}
+  data.push(p);persist();
+  if(!storage.get(STORE,{}).additions?.some(item=>item.id===p.id)){
+   data.pop();note.textContent='El navegador no pudo guardar el producto. Revisá el espacio disponible.';return
+  }
+  closeDialog();drawFilters();drawProducts();drawAdmin();
+  $('admin-search').value=p.name;drawAdminProducts();toast('Producto agregado');
+ };
+}
+
 function openPDF(){
  showDialog('Importar carta PDF',`<p>Elegí un PDF con texto y precios en pesos. Las tres cartas originales de Monti se reconocen automáticamente.</p>
  <div class="field"><label>Sección para otras cartas<select id="pdf-sec">${Object.entries(SEC_LABEL).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label></div>
@@ -2691,7 +2873,7 @@ function openPDF(){
    pricing={...pricing};
    for(const {p,old} of changes){
     if(old)pricing[old.id]=p.price;
-    else data.push({...p,id:'pdf-'+genId(),desc:'',photo:'',tag:'',opts:[]});
+    else data.push({...p,id:'pdf-'+genId(),addedAt:Date.now(),desc:'',photo:'',tag:'',opts:[]});
    }
    try{localStorage.setItem(STORE,JSON.stringify({...storage.get(STORE,{}),pricing,additions:data.slice(window.MENU_CATALOG.length)}))}
    catch{data.length=len;pricing=prev;count.textContent='No hay espacio para guardar la carta.';return}
@@ -2701,6 +2883,7 @@ function openPDF(){
 }
 
 function onClick(e){let t=e.target.closest('button');if(!t)return;
+if(t.id==='new-product'){addDishDialog();return}
 if(t.id==='pdf-open'){openPDF();return}
 if(t.dataset.printOrder){kitchenPreview(t.dataset.printOrder);return}
 if(t.dataset.doKitchenPrint){kitchenPrint(t.dataset.doKitchenPrint);return}
@@ -2730,6 +2913,9 @@ if(t.id==='reset-demo-ask'){showDialog('Reiniciar pedidos de prueba',`<p>¿Quer�
 if(t.id==='reset-demo-confirm'){resetTestOrders();return}
 if(t.id==='farewell-dismiss'){closeDialog();drawCustomerTracker();return}
 
+if(t.id==='feature-next'||t.id==='feature-prev'){moveSlide(t.id==='feature-next'?1:-1);return}
+if(t.id==='feature-pause'){pauseSlides=!pauseSlides;renderSlide();return}
+if(t.dataset.feature){openFeatured(t.dataset.feature);return}
 if(t.id==='how-it-works'){howItWorks();return}
 if(t.id==='how-close'){closeDialog();return}
 if(t.id==='qr-generate'){buildQrCards();return}
@@ -2771,7 +2957,7 @@ document.addEventListener('change',async e=>{
     if(previous)productPhotos[id]=previous;else delete productPhotos[id];
     toast('No se pudo guardar: almacenamiento del navegador lleno');return;
   }
-  drawAdminProducts();drawProducts();toast('Fotografía agregada. Reemplaza la ilustración.');
+  drawAdminProducts();drawProducts();toast('Foto del producto actualizada.');
  }catch(err){toast('No se pudo procesar la fotografía')}finally{URL.revokeObjectURL(objectUrl)}
 });
 document.addEventListener('input',e=>{
@@ -2791,7 +2977,7 @@ if(t.dataset.price){let p=getP(t.dataset.price);if(!p)return;pricing[p.id]=Math.
 if(t.dataset.units){stock[t.dataset.units]=t.value.trim()===''?null:Math.max(0,Math.round(Number(t.value)||0));persist();drawProducts();drawAdminProducts();toast('Stock actualizado');return}
 });
 window.addEventListener('storage',e=>{if(e.key===STORE){let v=storage.get(STORE,{});data.splice(window.MENU_CATALOG.length,Infinity,...(v.additions||[]));drawFilters();cart=v.cart||[];orders=v.orders||[];sold=v.sold||{};pricing=v.pricing||{};stock=v.stock||{};productPhotos=v.productPhotos||{};sessions=v.sessions||{};sessionHistory=v.sessionHistory||{};tableAccess=v.tableAccess||{};cfg=localSettings({...cfg,...(v.cfg||{})});theme();drawProducts();drawCart();drawCustomerTracker();if(view==='admin')drawAdmin()}});
-$('table-badge').textContent='Mesa '+mesa;$('side-table').textContent='Mesa '+mesa;theme();drawFilters();drawTableAccess();drawProducts();drawCart();drawCustomerTracker();
+$('table-badge').textContent='Mesa '+mesa;$('side-table').textContent='Mesa '+mesa;theme();drawFilters();drawTableAccess();drawProducts();drawCart();drawCustomerTracker();startHighlights();
 })();
 </script>
 <script>/* QRCode by Kazuhiko Arase (MIT), bundled locally for offline QR generation */
